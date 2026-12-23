@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>操作系统大题互动课 · 19 道题逐步演示</title>
+<meta name="description" content="9 类操作系统大题，逐步演示、完整解答和闭卷练习。打开即可学习，进度保存在本机浏览器。">
+<meta name="theme-color" content="#006e65">
+<meta name="robots" content="noindex, noarchive">
+<meta property="og:title" content="操作系统大题互动课">
+<meta property="og:description" content="9 类题型、19 道习题。跟着演示推导，再动手做一遍。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23006e65'/%3E%3Cpath d='M16 10Q11 7 6 9V23Q11 21 16 24Q21 21 26 23V9Q21 7 16 10V24' stroke='white' stroke-width='2' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#142f3d;--text:#2c4450;--muted:#596e78;--dim:#6b7d83;--line:#dbe4e6;--teal:#006e65;--hover:#00554f;--mint:#e6f5f0;--bg:#f5f8f8;--paper:#fff;--tan:#fff3e6;--brown:#934213;--rail:285px;--monospace:Consolas,'Microsoft YaHei',monospace;--sans:'Microsoft YaHei UI','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif}
+*{box-sizing:border-box}
+html{color:var(--ink);font-size:16px;font-family:var(--sans);font-variant-numeric:tabular-nums;scroll-padding-top:60px;line-break:strict}
+body,h1,h2,h3,h4,p,figure{margin:0}
+body{background:white}
+button,a,input,select,textarea{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+button,select{cursor:pointer}
+button{border:0;background:none;border-radius:7px;font-size:14px;line-height:1.4;font-weight:600;transition:background-color .16s,color .16s,box-shadow .16s}
+:focus-visible{outline:3px solid #00958a;outline-offset:3px}
+button:disabled{opacity:.43;cursor:default}
+button:not(:disabled):active{transform:translateY(1px)}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+input,select,textarea{color:var(--ink);background:white;border:1px solid #bacbcc;border-radius:6px;padding:8px 10px;max-width:100%;font-size:15px;min-width:0}
+input[type=number]{width:98px}
+input[type=range]{accent-color:var(--teal);padding:0;border:0;height:25px;cursor:pointer;min-width:38px}
+details summary{cursor:pointer}
+svg{vertical-align:middle;flex-shrink:0}
+b,strong{font-weight:700;color:var(--ink)}
+[hidden]{display:none!important}
+.small{font-size:13px;color:var(--muted);font-weight:400}
+.mono{font-family:var(--monospace)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.btn,.primary,.plain{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;min-height:38px;white-space:nowrap}
+.btn{box-shadow:inset 0 0 0 1px #c6d5d8;background:white}
+.btn:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--teal);background:#f3f9f8;color:var(--teal)}
+.primary{background:var(--teal);color:white;padding-inline:18px}
+.primary:not(:disabled):hover{background:var(--hover)}
+.plain{color:var(--teal);padding:7px}
+.plain:hover:not(:disabled){background:var(--mint)}
+aside{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:20;background:#f4f7f7;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:24px 21px 20px;font-weight:700;letter-spacing:.2px;font-size:18px}
+.brandmark{color:white;width:33px;height:33px;border-radius:9px;background:var(--teal);display:grid;place-items:center}
+.brand div span{line-height:1.4;display:block}
+.brand .small{font-size:12px;margin-top:2px}
+.progress{padding:0 21px 18px;border-bottom:1px solid var(--line)}
+.meter{height:5px;background:#dce6e5;border-radius:4px;margin-top:10px;overflow:hidden}
+.meter span{background:var(--teal);height:100%;display:block;transition:width .3s}
+#topics{flex:1;overflow:auto;padding:10px 12px 14px;scrollbar-width:thin;scrollbar-color:#c4d7d4 transparent}
+.ghead{display:flex;align-items:center;gap:8px;width:100%;font-weight:700;text-align:left;padding:10px 8px;color:#314c59;min-height:41px;font-size:14px}
+.ghead .gno{font-size:13px;font-family:var(--monospace);color:#72838c;font-weight:400}
+.ghead .count{margin-left:auto;color:#667e87;font:13px var(--monospace)}
+.ghead:hover,.lessonBtn:hover{background:#e8efef}
+.ghead.on,.ghead.on .gno{color:var(--teal)}
+.ghead.on svg{transform:rotate(90deg)}
+.ghead svg{transition:transform .2s}
+.lessonBtn{display:flex;align-items:center;width:100%;gap:6px;min-height:35px;text-align:left;padding:8px 9px 8px 29px;font-weight:500;font-size:13px;margin-bottom:2px;color:var(--muted)}
+.lessonBtn .stat{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;margin-left:auto;color:var(--teal)}
+.lessonBtn.sel{background:#dbefeb;color:#005e56;font-weight:700}
+.complete{color:var(--teal)!important;background:var(--mint)!important;box-shadow:inset 0 0 0 1px #9acac0}
+.starred{color:var(--brown)!important;background:var(--tan)!important}
+.asidefoot{padding:12px 16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:3px;flex-wrap:wrap}
+.asidefoot .plain{font-size:13px}
+#shell{margin-left:var(--rail)}
+main{max-width:1000px;padding:0 54px 70px;margin:auto}
+#top{border-bottom:1px solid var(--line);min-height:67px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff}
+#crumb{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:12px;font-weight:500}
+#crumb b{color:var(--teal)}
+.counter{font-family:var(--monospace);font-size:14px;color:var(--muted);min-width:49px;text-align:center}
+.topbtn{display:flex;gap:7px;align-items:center}
+.topbtn button{padding:6px;min-width:33px;min-height:33px}
+.mobile{display:none!important}
+#shade{display:none}
+#lesson{padding:28px 0 0;animation:enter .2s both}
+@keyframes enter{from{opacity:.15;transform:translateY(5px)}to{opacity:1;transform:none}}
+.questionHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+h1{font-size:clamp(24px,2.5vw,32px);font-weight:700;line-height:1.37;letter-spacing:-.6px;text-wrap:balance}
+h2{font-size:21px;line-height:1.5}
+h3{font-size:18px;line-height:1.55}
+p{font-size:16px;line-height:1.85;color:var(--text);text-align:left;overflow-wrap:anywhere}
+.blockText p+p,.blockText .tablewrap+p{margin-top:10px}
+.tablewrap{overflow-x:auto;max-width:100%;scrollbar-width:thin;margin:13px 0 14px;scrollbar-color:#adccca #eef4f3}
+table{border-collapse:collapse;width:100%;background:white;line-height:1.55;font-size:15px;text-align:center;border-bottom:1px solid var(--line)}
+th,td{padding:9px 12px;white-space:nowrap}
+th{font-weight:600;color:#365460;font-size:.94em;background:#edf3f3}
+td{color:var(--text)}
+td:first-child{font-weight:600;color:var(--ink)}
+tbody tr+tr{border-top:1px solid #e9eeee}
+tbody tr:nth-child(even){background:#f9fbfb}
+td.left,th.left{text-align:left}
+td.pathdata{font-family:var(--monospace);font-size:15px;letter-spacing:.25px;white-space:normal}
+table.grid th,table.grid td{padding:6px 5px;font-size:14px;min-width:28px;border:1px solid #dbe4e6}
+table.grid tr :first-child{min-width:56px;background:#f0f5f5;position:sticky;left:0}
+td.fault{background:#fae7d7;color:#883e13;font-weight:bold}
+td.hit{background:#e9f6f1;color:var(--teal)}
+.tabs{display:flex;border-bottom:1px solid #cfdcdb;margin-top:24px;gap:26px;align-items:center;position:sticky;top:0;background:white;z-index:5;min-height:44px}
+.tabs button{color:var(--muted);display:flex;align-items:center;justify-content:center;gap:7px;border-radius:0;padding:11px 0 13px;position:relative;font-size:15px;white-space:nowrap;min-width:80px}
+.tabs button.active,.tabs button:hover{color:var(--teal)}
+.tabs button.active:after{content:"";position:absolute;left:0;bottom:-1px;height:3px;border-radius:5px;background:var(--teal);width:100%}
+#panel{padding-top:19px}
+#panel>.intro{padding:0 0 17px;font-size:15px;margin:0;color:#335765}
+.intro b{color:var(--teal);margin-right:12px}
+.lab{background:#f5f8f8;border:1px solid #dae5e5;border-radius:12px;padding:19px 21px 18px;min-width:0}
+.lab .lhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.lab h3{font-size:16px}
+.lab select{font-size:14px;height:37px;font-weight:500}
+.lab .small{font-size:13px;line-height:1.6}
+.lab p{font-size:15px;line-height:1.75}
+.labtitle{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.lab .tablewrap{border-radius:5px}
+.lab .btn,.lab .primary,.lab .plain{font-size:14px;min-height:36px}
+.lab .btn,.lab .primary{padding:8px 12px}
+.lab .tablewrap:last-child{margin-bottom:0}
+.current{font-size:14px;font-weight:700;color:var(--teal);font-family:var(--monospace)}
+.playcontrols{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.playcontrols input{width:100%;flex:1}
+.playcontrols .small{font:13px var(--monospace)}
+.caption{margin-top:13px;border-top:1px solid #d8e4e5;padding:12px 0 0;min-height:66px;font-size:15px;line-height:1.75;color:#2b4854;overflow-wrap:anywhere}
+.caption strong{color:var(--teal);padding-right:8px}
+.subrow{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.plot{margin:6px 0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#adc7c6 transparent;max-width:100%}
+.tracks{padding:5px 16px 0 0}
+.lane{display:flex;align-items:center;gap:3px;height:36px}
+.lane .name,.axis .name{width:44px;flex-shrink:0;text-align:left;font-family:var(--monospace);font-weight:bold;font-size:15px}
+.track{background:#e5eded;position:relative;flex:1;height:32px;border-radius:3px;overflow:hidden}
+.seg,.unknown{position:absolute;top:0;height:100%;display:flex;justify-content:center;align-items:center;border-right:1px solid white;font:600 15px var(--monospace);transition:width .18s;border-radius:2px}
+.seg.idle{background:#e4eae9;color:#687a7d;font-size:12px}
+.unknown{background:repeating-linear-gradient(135deg,#edf2f2 0,#edf2f2 5px,#fafcfc 5px,#fafcfc 9px)}
+.activeBand{position:absolute;top:0;bottom:0;box-shadow:inset 0 0 0 1.75px #086e68;pointer-events:none;border-radius:3px;transition:left .18s}
+.axis{display:flex;gap:3px}
+.axis>div{flex:1;position:relative;height:26px}
+.tick{position:absolute;font:12px var(--monospace);color:var(--muted);transform:translateX(-50%);padding-top:7px}
+.tick:before{position:absolute;top:0;height:4px;left:50%;width:1px;content:"";background:#94a9ae}
+.tick.now{color:var(--teal);font-weight:bold}
+.k0{background:#b5e8d9;color:#064d42}
+.k1{background:#c5ddfa;color:#133f71}
+.k2{background:#ffdfb1;color:#753707}
+.k3{background:#e4d9f9;color:#503778}
+.k4{background:#cadadd;color:#314b60}
+.k5{background:#e3ebbf;color:#424d16}
+.band,.route{font-family:var(--monospace);padding:13px 15px;font-size:16px;line-height:1.65;background:#f0f5f5;border-radius:6px;color:var(--ink);margin:13px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.route .distance{font-size:14px;color:var(--teal);margin-top:6px}
+.statbar{display:flex;gap:17px;flex-wrap:wrap;padding:8px 0 10px;align-items:center}
+.statbar div{min-width:60px;color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:4px}
+.statbar strong{font-weight:700;font-size:18px;color:var(--teal);line-height:1.5}
+.framecell{padding:7px 13px;border-radius:6px;background:white;display:flex;flex-direction:column;gap:2px;align-items:center;min-width:57px;color:var(--muted);border:1px solid var(--line);font-size:13px}
+.framecell b{font-size:19px;font-family:var(--monospace)}
+.framecell.mark{border-color:var(--teal);background:#e3f5ef}
+.tiles{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap}
+.blockbox{position:relative;background:#dce8e9;flex:1;min-width:31px;height:88px;border-radius:4px;overflow:hidden}
+.blockbox span{height:0;background:#8ecdc1;bottom:0;position:absolute;width:100%;transition:height .2s}
+.blockbox.selected{outline:2px solid var(--teal)}
+.blockbox b{position:absolute;font-size:14px;text-align:center;top:32px;left:0;right:0}
+.hlabel{flex:1;min-width:31px;text-align:center;color:var(--muted);font-size:13px}
+.seq{display:flex;align-items:center;gap:4px;padding:9px 0;flex-wrap:wrap}
+.seq .point{flex:1;min-width:23px;font:14px var(--monospace);padding:6px 2px;text-align:center;font-weight:600;border-radius:4px;line-height:1.6;background:#e3ebed;color:var(--muted)}
+.seq .point.mv{background:#f8e0c6;color:#803b0b}
+.seq .point.hit{background:#c9e8df;color:#005e56}
+.seq .point.active{outline:2px solid var(--teal);outline-offset:1px}
+.seq .point:hover{box-shadow:inset 0 0 0 1px var(--teal)}
+.flow{display:flex;align-items:stretch;gap:5px;margin:13px 0;flex-wrap:wrap}
+.flow>div{border-radius:6px;padding:9px;min-width:68px;font-size:13px;line-height:1.6;flex:1}
+.flow b{display:block;font:700 20px var(--monospace)}
+.choices button{font-size:14px;flex-grow:1;text-align:left;background:white;min-width:80px;border:1px solid #cbdbdb;padding:11px}
+.choices button:hover{border-color:var(--teal);background:var(--mint)}
+.choices button.good{border-color:var(--teal);color:var(--teal);background:#e4f6f1}
+.choices button.bad{border-color:#c57b46;color:#80370b;background:var(--tan)}
+.choicebox{margin-top:23px;display:grid;gap:12px}
+.feedback{font-size:14.5px;line-height:1.75;padding:11px 14px;border-radius:6px;background:var(--mint);color:var(--teal)}
+.feedback.wrong{background:var(--tan);color:var(--brown)}
+.navfoot{border-top:1px solid var(--line);margin-top:26px;padding:21px 0 0}
+.tools{margin-top:20px}
+.stepTitle{display:flex;align-items:baseline;gap:12px;margin:24px 0 9px}
+.stepTitle:first-child{margin-top:0}
+.stepTitle>span{color:var(--teal);font-family:var(--monospace);font-size:17px}
+.conclusion{background:var(--mint);padding:16px 18px;border-radius:8px;margin:23px 0 12px;font-weight:600}
+.conclusion b,.warn b{color:var(--teal);padding-right:9px;white-space:nowrap}
+.warn{font-size:15px}
+.warn b{color:var(--brown)}
+.interref{margin:18px 0 10px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+.field{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;flex-wrap:wrap;border-bottom:1px solid #e2e8e9;font-size:15px}
+.field input{width:192px;flex:0 1 192px}
+.field label{flex:1;min-width:120px}
+.field .result{flex-basis:100%;font-size:14px}
+.field .result:empty{display:none}
+.goodtext{color:var(--teal)}.badtext{color:var(--brown)}
+.field .pass{box-shadow:inset 0 0 0 1px var(--teal);background:var(--mint)}
+.field .fail{box-shadow:inset 0 0 0 1px var(--brown);background:var(--tan)}
+.bankbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.details{margin-top:13px;font-size:14px;line-height:1.65}
+.details summary{color:var(--teal);font-weight:600;padding-block:6px}
+textarea{width:100%;min-height:115px;resize:vertical;margin-top:6px;line-height:1.7}
+dialog{width:min(880px,96vw);max-width:96vw;max-height:93dvh;border:1px solid var(--line);border-radius:13px;padding:0;color:var(--ink);box-shadow:0 20px 80px #102f3b24}
+dialog::backdrop{background:#142c3d80;backdrop-filter:blur(2px)}
+.dialogtop{position:sticky;top:0;z-index:3;background:white;border-bottom:1px solid var(--line);padding:13px 20px;flex-wrap:nowrap}
+.dialogtop h2{font-size:18px}
+.dialogtop button{min-width:38px}
+#modalcontent{padding:21px}
+#modalcontent p{font-size:15px}
+
+
+
+
+
+
+.sourcelist{padding:0 5px;margin:13px 0}
+.sourcelist article{margin:0;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 0;justify-content:space-between}
+.sourcelist h3{font-size:15px}
+.sourcelist p{font-size:13px!important;padding-top:3px;color:var(--muted)}
+.sourcelist .btn{padding:6px 9px;min-height:32px;font-size:13px}
+
+footer{margin-top:26px;font-size:12px;color:var(--dim);line-height:1.8}
+@media(min-width:1350px){main{padding-inline:50px}#lesson{padding-top:31px}#panel{padding-top:23px}.lab{padding:21px 24px}}
+@media(max-width:1100px){:root{--rail:248px}main{padding-inline:30px}.brand{font-size:17px}.questionHead h1{font-size:25px}.ghead{font-size:13px;padding-inline:4px}#topics{padding-inline:9px}.asidefoot{padding-inline:9px}.lessonBtn{padding-left:24px}.labs{gap:10px}.lab{padding:16px}}
+@media(max-width:880px){:root{--rail:min(310px,85vw)}#shell{margin-left:0}aside{transform:translateX(-101%);transition:transform .2s;visibility:hidden}body.menu aside{transform:none;visibility:visible}body.menu #shade{display:block;position:fixed;inset:0;background:#142f3d80;z-index:18}body.menu{overflow:hidden}.brand{justify-content:space-between}.mobile{display:inline-flex!important}#top{min-height:57px}#crumb{gap:6px}.ghead{font-size:14px}#lesson{padding-top:19px}.navhead{padding-left:0}}
+@media(max-width:600px){main{padding-inline:16px;padding-bottom:42px}#top{min-height:54px}#crumb{font-size:13px}#crumb b{font-size:13px}#crumb .long{display:none}.topbtn{gap:3px}.questionHead h1{font-size:23px}.questionHead{gap:6px;align-items:flex-start;margin-bottom:13px}.questionHead button{font-size:12px;min-height:32px;padding:7px 9px}.questionHead svg{display:none}.tabs{gap:0;justify-content:space-around;margin-top:16px}.tabs button{font-size:14px;flex:1;gap:4px;padding-bottom:11px}.tabs button svg{width:16px}.tabs button.active:after{left:9px;right:9px;width:auto}.small{font-size:12px}p{font-size:15px;line-height:1.8}#panel{padding-top:14px}#panel>.intro{font-size:14px;padding-bottom:14px}.lab{border-radius:9px;padding:13px 12px}.lab .lhead{margin-bottom:9px}.lab .btn,.lab .primary,.lab .plain{font-size:13px;min-height:35px;padding:7px 9px}.lab .plain{padding-inline:4px}.lab .small{font-size:12px}.lab h3{font-size:15px}.lab h3 select{font-size:13px;max-width:160px}.lane .name,.axis .name{width:31px;font-size:13px}.lane{height:32px}.seg,.seg.idle{font-size:12px}.axis .tick{font-size:10px}.track{height:28px}.tracks{padding-right:10px}.playcontrols{gap:6px;margin-top:10px}.playcontrols .small{font-size:12px}.playcontrols .btn,.playcontrols .primary{padding-inline:10px}.playcontrols svg{display:none}.caption{font-size:14px}.row{gap:7px}.subrow{gap:6px}.band,.route{font-size:14px;padding:11px}.statbar{gap:12px}.statbar strong{font-size:16px}.framecell{min-width:38px;padding:5px 8px}.field input{flex:0 1 142px}.field{font-size:14px}.blockbox,.hlabel{min-width:21px}.blockbox b{font-size:12px}.tiles{gap:4px}.seq{gap:4px}.seq .point{font-size:13px;min-width:24px}.stepTitle{font-size:17px}.choicebox{gap:10px}.choices button{font-size:13px}.navfoot>.row{flex:1}.navfoot .btn,.navfoot .primary{padding:8px 11px;font-size:13px}.navfoot svg{width:15px}.navfoot>.primary{flex-shrink:0}.dialogtop{padding:9px 12px}.dialogtop h2{font-size:16px}#modalcontent{padding:14px}.sourcelist article{flex-direction:column;align-items:flex-start;gap:8px}th,td{font-size:13px;padding:7px 9px}td.pathdata{font-size:14px}.tablewrap{margin:10px 0 12px}.tablewrap .wide{min-width:490px}#lesson .prompt th:first-child,#lesson .prompt td:first-child{position:sticky;left:0;background:#edf4f3}h3{font-size:17px}}
+@media(max-width:365px){.navfoot>.primary{width:100%}.topbtn .counter{min-width:38px}.field input{flex-basis:115px}.lab .subrow{width:100%}.questionHead h1{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.paperTask{background:#f6f9f9;border:1px solid var(--line);border-radius:8px;padding:7px 12px;margin-bottom:14px}
+.paperTask summary{font-size:15px}.paperTask .tablewrap{margin-block:5px 13px}
+.paperTask .drawgrid{width:100%;min-width:495px;table-layout:fixed}
+.drawgrid th,.drawgrid td{border:1px solid #d9e3e4;font-size:12px;padding:2px;min-width:38px}
+.drawgrid :is(td,th):first-child{position:sticky;left:0;width:49px;background:#e6efef;z-index:1}
+.drawcell{width:100%;min-height:34px;display:block;text-align:center;padding:4px;border-radius:3px;font-family:var(--monospace);font-size:14px}
+.drawcell:hover{outline:1.5px solid var(--teal)}
+.drawcell.badcell{box-shadow:inset 0 0 0 2px #ac4815}
+.pen{font-size:14px;padding:6px 12px;border:1px solid transparent;min-height:36px;min-width:43px}
+.pen.chosen{box-shadow:inset 0 0 0 2px var(--teal)}
+.pen.blank,.drawcell.blank{background:#e3ebed;color:var(--muted)}
+.pen.clean{background:white;border-color:var(--line)}
+.penbar{position:sticky;z-index:2;top:45px;background:#f6f9f9;padding:8px 0}
+@media print{aside,.tabs,.tools,.navfoot,.choicebox,button,input[type=range],#top,footer{display:none!important}#shell{margin:0}main{max-width:100%;padding:0}.tablewrap,.plot{overflow:visible}table{break-inside:avoid}*{print-color-adjust:exact}p{font-size:12pt}.lab{break-inside:avoid}}
+dialog.sharing{width:min(535px,94vw)}
+.sharePair{margin:0 0 18px}
+.sharePair label{font-size:15px;font-weight:600;display:block;margin-bottom:8px;line-height:1.6}
+.shareLine{display:flex;align-items:center;gap:9px}
+.shareLine input{flex:1;min-width:0;background:var(--bg);font:14px/1.45 var(--monospace);padding:9px}
+.shareLine button{min-height:40px;padding:8px 15px}
+#copyHint{line-height:1.6;color:var(--muted);font-size:13px}
+@media(max-width:600px){.shareLine input{font-size:16px}.questionHead button{min-height:36px}}
+</style>
+</head>
+<body>
+<div id="shade"></div>
+<aside id="side" aria-label="复习目录">
+<div class="brand"><span class="brandmark" id="brandIcon"></span><div><span>操作系统大题复习</span><span class="small">9 类题型　19 道参考题</span></div><button class="mobile plain" id="closeSide" aria-label="关闭目录">×</button></div>
+<div class="progress"><div class="row between small"><span id="progressLabel">已掌握 0 / 19</span><span id="countAgain"></span></div><div class="meter"><span id="meterVal"></span></div></div>
+<nav id="topics" aria-label="按题型选题"></nav>
+<div class="asidefoot"><button id="scope" class="plain">题型总览</button><button id="again" class="plain">待复习</button></div>
+</aside>
+<div id="shell"><main>
+<header id="top"><div id="crumb"></div><div class="topbtn" id="nextprev"></div></header>
+<article id="lesson"></article>
+<footer id="foot"></footer>
+<noscript>请在浏览器中启用 JavaScript，然后刷新页面开始练习。</noscript>
+</main></div>
+<dialog id="modal" aria-labelledby="modaltitle"><header class="dialogtop row between"><h2 id="modaltitle"></h2><div class="row"><span id="modaltools"></span><button id="dismiss" class="btn" aria-label="关闭窗口">关闭</button></div></header><div id="modalcontent"></div></dialog>
+<script type="application/json" id="material">{"groups":["多道程序时间图","处理器调度","信号量 S 的取值","快表与有效存取时间","银行家算法","可变分区内存分配","地址转换","页面调度","磁盘调度"],"tips":["先排 CPU 和设备，再读完成时刻。","先确定谁能竞争 CPU，再计算周转时间。","用最多能进几人和最多能等几人定上下限。","把命中、未命中且在内存、缺页分开计时。","逐项比较资源，试分配后再验安全序列。","每次选一个连续空闲区，分配后更新余量。","分页保留偏移，分段先查越界。","每访问一次记一列，空框装入也算缺页。","写出移动顺序，再累加相邻柱面之差的绝对值。"],"q":[{"idx":1,"group":0,"pg":34,"pages":[34],"num":3,"title":"三道程序怎样共用 CPU","prompt":["单 CPU、两台 I/O 设备 I1 和 I2 可并行工作。三个程序同时投入，优先级 P1 > P2 > P3。CPU 可被高优先级程序抢占，两台设备均不可抢占。",{"kind":"table","cols":["程序","按顺序执行的操作（单位 ms）"],"rows":[["P1","I2(30) → CPU(10) → I1(30) → CPU(10) → I2(20)"],["P2","I1(20) → CPU(20) → I2(40)"],["P3","CPU(30) → I1(20) → CPU(10) → I1(10)"]],"widths":[1,6.6],"left":[1]},"求每个程序从投入到完成的时间，以及 CPU、I1、I2 的利用率。"],"hint":"先画 CPU、I1、I2 三行。每个程序只看尚未做完的第一项。某一项做完或 CPU 被抢占时，才需要重新排。","steps":[{"kind":"hd","text":"先把 0 到 40 ms 画对"},"开始时，P1 先用 I2，P2 先用 I1，只有 P3 要 CPU。20 ms 时 P2 抢下 CPU，P3 还差 10 ms。30 ms 时 P1 又抢下 CPU，P2 也还差 10 ms。",{"kind":"hd","text":"把中断的计算接回去，设备忙时排队"},"40 到 60 ms 先补 P2，再补 P3。60 ms 时 P3 要等 I1。70 ms 时 P1 去用 CPU，P3 接上 I1。80 ms 时 P1 又要等 I2，到 90 ms 才能开始最后 20 ms。",{"kind":"time","title":"三条资源线同时向右读","history":{"CPU":[[0,20,"P3"],[20,30,"P2"],[30,40,"P1"],[40,50,"P2"],[50,60,"P3"],[60,70,null],[70,80,"P1"],[80,90,null],[90,100,"P3"],[100,110,null]],"I1":[[0,20,"P2"],[20,40,null],[40,70,"P1"],[70,90,"P3"],[90,100,null],[100,110,"P3"]],"I2":[[0,30,"P1"],[30,50,null],[50,90,"P2"],[90,110,"P1"]]},"notes":["各读第一项。P1 在 I2 上，P2 在 I1 上，只有 P3 要 CPU。三者可以同时开始。","20 ms 时 P2 做完 I1，优先级高于 P3，抢到 CPU。P3 已经算了 20 ms，还剩 10 ms。","30 ms 时 P1 做完 I2，抢走 CPU。P2 这一段本需 20 ms，只算了 10 ms，也还差 10 ms。","40 ms 时 P1 转去 I1。此时 P2 和 P3 都能算，P2 优先，先补完剩下的 10 ms。","50 ms 时 P2 转到 I2，持续到 90 ms。P3 终于能把第一段 CPU 补完。","60 ms 时 P3 需要 I1，但 P1 还在用它。P2 在 I2 上，三个程序都不能用 CPU。","70 ms 时 P1 离开 I1 去算 10 ms，P3 得到 I1，连续使用 20 ms。","80 ms 时 P1 要用 I2，P2 还要用到 90 ms。设备不能抢，CPU 也没有其他可运行程序。","90 ms 时 P2 完成。P1 开始最后 20 ms 的 I2，P3 离开 I1 去算 10 ms。","100 ms 时 P3 转去 I1。到 110 ms，P1、P3 同时完成，全体结束。"],"end":110,"stops":[0,20,30,40,50,60,70,80,90,100,110],"clock":false,"quant":10},{"kind":"hd","text":"读各程序最后一格，再按行加总"},"P2 的最后一步是 I2，90 ms 完成。P1 的 I2 和 P3 的 I1 都到 110 ms 结束。三者同时投入，所以各自用时等于完成时刻。所有利用率共用总历时 110 ms。",{"kind":"table","cols":["资源","实际工作时间","利用率"],"rows":[["CPU","20 + 10 + 10 + 10 + 10 + 10 + 10 = 80 ms","80/110 = 72.73%"],["I1","20 + 30 + 20 + 10 = 80 ms","80/110 = 72.73%"],["I2","30 + 40 + 20 = 90 ms","90/110 = 81.82%"]],"widths":[1,3.3,2]}],"answer":"P1、P2、P3 分别用时 110、90、110 ms。CPU 利用率 72.73%，I1 为 72.73%，I2 为 81.82%。","pitfall":"优先级只决定谁先用 CPU。P1 在 80 ms 已算完，但 I2 上的 P2 不能被抢走。如果另问两台设备的平均利用率，用 170 ÷ (2 × 110) = 77.27%。","quiz":["到 30 ms，P2 的这段 CPU 还剩多长时间？",["0 ms","10 ms","20 ms"],1,"P2 从 20 ms 才开始计算，到 30 ms 只用了 10 ms。原定 20 ms，因此还需 10 ms，稍后从 40 ms 继续。"]},{"idx":2,"group":0,"pg":34,"pages":[34],"num":4,"title":"换了结尾，图要画到哪里","prompt":["单 CPU、两台 I/O 设备 I1 和 I2 可并行工作。三个程序同时投入，优先级 P1 > P2 > P3。CPU 可被高优先级程序抢占，两台设备均不可抢占。",{"kind":"table","cols":["程序","按顺序执行的操作（单位 ms）"],"rows":[["P1","I2(30) → CPU(10) → I1(30) → CPU(10)"],["P2","I1(20) → CPU(20) → I2(40)"],["P3","CPU(30) → I1(20)"]],"widths":[1,6.6],"left":[1]},"求每个程序从投入到完成的时间，以及 CPU、I1、I2 的利用率。"],"hint":"先独立排前 60 ms，再与第 3 题对照。逐行划掉已完成的操作，某个程序的最后一项做完就停。","steps":[{"kind":"hd","text":"先找与上一题不同的地方"},"P1 到第二段 CPU 为止，P3 到第一段 I1 为止，P2 不变。前 60 ms 照常发生两次 CPU 抢占。P3 在 60 ms 要 I1，必须等 P1 用到 70 ms。",{"kind":"time","title":"横轴每格 10 ms","history":{"CPU":[[0,20,"P3"],[20,30,"P2"],[30,40,"P1"],[40,50,"P2"],[50,60,"P3"],[60,70,null],[70,80,"P1"],[80,90,null]],"I1":[[0,20,"P2"],[20,40,null],[40,70,"P1"],[70,90,"P3"]],"I2":[[0,30,"P1"],[30,50,null],[50,90,"P2"]]},"notes":["各读第一项。P1 在 I2 上，P2 在 I1 上，只有 P3 要 CPU。三者可以同时开始。","20 ms 时 P2 做完 I1，优先级高于 P3，抢到 CPU。P3 已经算了 20 ms，还剩 10 ms。","30 ms 时 P1 做完 I2，抢走 CPU。P2 这一段本需 20 ms，只算了 10 ms，也还差 10 ms。","40 ms 时 P1 转去 I1。此时 P2 和 P3 都能算，P2 优先，先补完剩下的 10 ms。","50 ms 时 P2 转到 I2，持续到 90 ms。P3 终于能把第一段 CPU 补完。","60 ms 时 P3 需要 I1，但 P1 还在用它。P2 在 I2 上，三个程序都不能用 CPU。","70 ms 时 P1 计算最后 10 ms。P3 开始用 I1，到 90 ms 为止。","80 ms 时 P1 已完成，P2 在 I2 上、P3 在 I1 上，CPU 空闲到 90 ms。"],"end":90,"stops":[0,20,30,40,50,60,70,80,90],"clock":false,"quant":10},{"kind":"hd","text":"从最后一次占用读出用时"},"P1 在 70 到 80 ms 算完后退出。P2 在 50 到 90 ms 用 I2。P3 在 70 到 90 ms 用 I1。最后两台设备同时在 90 ms 空下来。",{"kind":"hd","text":"统计各行有数值的格子"},"CPU 在 60 到 70、80 到 90 ms 两次空闲，共 20 ms。因此 CPU 忙了 90 − 20 = 70 ms。也可按下表分段相加。",{"kind":"table","cols":["资源","实际工作时间","利用率"],"rows":[["CPU","20 + 10 + 10 + 10 + 10 + 10 = 70 ms","70/90 = 77.78%"],["I1","20 + 30 + 20 = 70 ms","70/90 = 77.78%"],["I2","30 + 40 = 70 ms","70/90 = 77.78%"]],"widths":[1,3.3,2]}],"answer":"P1、P2、P3 分别用时 80、90、90 ms。三种资源各忙 70 ms，利用率均为 70/90 ≈ 77.78%。","pitfall":"P3 在 60 到 70 ms 等设备。这 10 ms 计入 P3 的用时，不计入 P3 占用 I1 的时间。","quiz":["如果只统计 CPU，哪两段应该留空？",["20～30、30～40 ms","60～70、80～90 ms","70～80、80～90 ms"],1,"60 ms 时 P3 等 I1，80 ms 时 P1 已完成。两段都没有可运行程序。"]},{"idx":3,"group":0,"pg":34,"pages":[34,35],"num":5,"title":"单道和多道各要多久","prompt":["A、B、C 按优先级 A > B > C 运行，采用抢占式优先级调度。三个程序共用一台 I/O 设备，必须串行使用，调度开销忽略不计。",{"kind":"table","cols":["程序","按顺序执行的操作（单位 ms）"],"rows":[["A","CPU(20) → I/O(30) → CPU(10)"],["B","CPU(40) → I/O(20) → CPU(10)"],["C","CPU(10) → I/O(30) → CPU(20)"]],"widths":[1,6.6],"left":[1]},"分别画出单道、多道运行时间图，求两种情况下 CPU 的平均利用率。"],"hint":"先把所有 CPU 段相加。两种方式实际计算量相同，差别在于做 I/O 时能否让别人用 CPU。","steps":[{"kind":"hd","text":"先算同一个分子"},"计算时间为 (20 + 10) + (40 + 10) + (10 + 20) = 110 ms。单道下前一个程序做完才开始下一个，三者各需 60、70、60 ms。",{"kind":"time","title":"单道运行","history":{"CPU":[[0,20,"A"],[20,50,null],[50,60,"A"],[60,100,"B"],[100,120,null],[120,130,"B"],[130,140,"C"],[140,170,null],[170,190,"C"]],"I/O":[[0,20,null],[20,50,"A"],[50,100,null],[100,120,"B"],[120,140,null],[140,170,"C"],[170,190,null]]},"notes":["A 先计算 20 ms。","单道运行时 A 在做 I/O，CPU 空闲，B 还不能开始。","A 再算 10 ms，到 60 ms 才完成。","B 独占 CPU 40 ms。","B 做 I/O，其他程序不能借用 CPU。","B 再算 10 ms，到 130 ms 完成。","C 开始计算。","C 做 I/O，CPU 空闲。","C 再算 20 ms，三道程序全部做完。"],"end":190,"stops":[0,20,50,60,100,120,130,140,170,190],"clock":false,"quant":10},{"kind":"hd","text":"再画能重叠的部分"},"20 ms 时 A 去做 I/O，B 开始算。50 ms 时 A 抢回 CPU，B 还差 10 ms。B 在 60 到 70 ms 补完，接着占用 I/O 至 90 ms。C 在 80 ms 已准备好，但只能从 90 ms 开始做 I/O。",{"kind":"time","title":"多道运行","history":{"CPU":[[0,20,"A"],[20,50,"B"],[50,60,"A"],[60,70,"B"],[70,80,"C"],[80,90,null],[90,100,"B"],[100,120,null],[120,140,"C"]],"I/O":[[0,20,null],[20,50,"A"],[50,70,null],[70,90,"B"],[90,120,"C"],[120,140,null]]},"notes":["A 优先级最高，先算 20 ms。","A 去做 I/O，B 在 CPU 上算了 30 ms，还差 10 ms。","A 在 50 ms 回来抢占 CPU，到 60 ms 完成。","B 补完 10 ms，转去占用唯一的 I/O 设备。","C 算完 10 ms 后也要 I/O，但在 80 ms 还排不上。","C 等到 90 ms。B 在 I/O 上，A 已完成，CPU 暂时空闲。","B 最后计算 10 ms。C 同时做 I/O，到 120 ms 才结束。","A、B 都完成了，C 仍在做 I/O，所以 CPU 继续空闲。","C 最后计算 20 ms，到 140 ms 全体完成。"],"end":140,"stops":[0,20,50,60,70,80,90,100,120,140],"clock":false,"quant":10},{"kind":"hd","text":"最后对比分母"},{"kind":"table","cols":["方式","CPU 忙","CPU 空闲","总历时","利用率"],"rows":[["单道","110 ms","80 ms","190 ms","110/190 ≈ 57.89%"],["多道","110 ms","30 ms","140 ms","110/140 ≈ 78.57%"]],"widths":[1,1.2,1.3,1.3,2.2]}],"answer":"单道 190 ms，CPU 利用率 57.89%。多道 140 ms，CPU 利用率 78.57%，总历时缩短 50 ms。","pitfall":"多道图中，C 的 I/O 从 90 ms 才开始，到 120 ms 结束。若画在 80 到 110 ms，就和 B 重叠了。","quiz":["多道运行时，为什么 80～90 ms 的 CPU 空闲？",["A 正在抢占 CPU","C 必须等 B 用完同一台设备","B 已经全部完成"],1,"此时 A 已完成，B 正在做 I/O，C 正等这台设备。三个程序都没有可运行的计算段。"]},{"idx":4,"group":1,"pg":80,"pages":[80],"num":17,"title":"四种算法怎么算平均周转时间","prompt":["五个作业均已到达，处理器一次执行一个作业。优先级 5 最高，不计切换时间。",{"kind":"table","cols":["作业","A","B","C","D","E"],"rows":[["运行时间 / min","2","4","6","8","10"],["优先级","1","2","3","4","5"]],"widths":[2.2,1,1,1,1,1]},"分别按时间片轮转 RR（时间片 2 min）、优先数、最短作业优先 SJF、先来先服务 FCFS 求平均周转时间。题中在 FCFS 后标明到达次序 C、D、B、E、A。"],"hint":"横轴从 0 开始。一个作业最后一次离开 CPU 的时刻就是完成时刻。周转时间 = 完成时刻 − 到达时刻。","steps":[{"kind":"hd","text":"先算三种能一次跑完的顺序"},"题中未给各自到达时刻，按都在 0 时刻到达计算。将运行时间依次累加，再把每个完成时刻写回对应作业名下。",{"kind":"table","cols":["算法","执行顺序","按执行顺序得到的完成时刻 / min"],"rows":[["优先数","E → D → C → B → A","10，18，24，28，30"],["SJF","A → B → C → D → E","2，6，12，20，30"],["FCFS","C → D → B → E → A","6，14，18，28，30"]],"widths":[1,2,3.3]},{"kind":"hd","text":"轮转时，只在最后一个时间片记完成"},"若初始队列为 A、B、C、D、E，先分别给 2 min。A 在第 2 分钟已完成，第二轮跳过 A。B 在第 12 分钟完成，此后也跳过 B。依此类推。",{"kind":"band","text":"第 1 轮 ABCDE　 第 2 轮 BCDE　 第 3 轮 CDE　 第 4 轮 DE　 第 5 轮 E"},{"kind":"hd","text":"按 A 至 E 对齐，再求平均值"},{"kind":"table","cols":["算法或初始队列","A","B","C","D","E","平均周转 / min"],"rows":[["RR，按 A 至 E","2","12","20","26","30","90/5 = 18"],["优先数","30","28","24","18","10","110/5 = 22"],["SJF","2","6","12","20","30","70/5 = 14"],["FCFS","30","18","6","14","28","96/5 = 19.2"],["RR，按到达顺序","10","16","20","26","30","102/5 = 20.4"]],"widths":[2.5,0.7,0.7,0.7,0.7,0.7,2.35]},"题干只在 FCFS 的括号中写了到达次序。若轮转也共用这个队列，五轮就是 CDBEA、CDBE、CDE、DE、E，平均为 20.4 min。写清起始队列即可区分。"],"answer":"优先数 22 min，SJF 14 min，FCFS 19.2 min。RR 从 ABCDE 开始为 18 min，从 CDBEA 开始为 20.4 min。","pitfall":"五个作业的运行时间总和是 30 min。每种无空闲的排法都应在第 30 分钟结束。把 30 除以 5 只得到平均运行时间。","quiz":["轮转按 ABCDE 开始，B 第一次用完时间片后，何时才算完成？",["第 4 分钟","第 10 分钟","第 12 分钟"],2,"B 需要 4 min。它在 2～4 min 和 10～12 min 各算 2 min，因此完成时刻是 12 min。"],"rrdata":[{"label":"RR，按 A 至 E","hist":[[0,2,"A"],[2,4,"B"],[4,6,"C"],[6,8,"D"],[8,10,"E"],[10,12,"B"],[12,14,"C"],[14,16,"D"],[16,18,"E"],[18,20,"C"],[20,22,"D"],[22,24,"E"],[24,26,"D"],[26,28,"E"],[28,30,"E"]]},{"label":"优先数","hist":[[0,10,"E"],[10,18,"D"],[18,24,"C"],[24,28,"B"],[28,30,"A"]]},{"label":"SJF","hist":[[0,2,"A"],[2,6,"B"],[6,12,"C"],[12,20,"D"],[20,30,"E"]]},{"label":"FCFS","hist":[[0,6,"C"],[6,14,"D"],[14,18,"B"],[18,28,"E"],[28,30,"A"]]},{"label":"RR，按到达顺序","hist":[[0,2,"C"],[2,4,"D"],[4,6,"B"],[6,8,"E"],[8,10,"A"],[10,12,"C"],[12,14,"D"],[14,16,"B"],[16,18,"E"],[18,20,"C"],[20,22,"D"],[22,24,"E"],[24,26,"D"],[26,28,"E"],[28,30,"E"]]}]},{"idx":5,"group":1,"pg":80,"pages":[80,81],"num":19,"title":"最多四道作业，谁能抢占","prompt":["系统最多同时容纳 4 道作业。按最短剩余时间优先（SRTF）调度。作业进入系统后中途不退出，运行时可被剩余时间更短的作业抢占。",{"kind":"table","cols":["作业","J1","J2","J3","J4","J5","J6"],"rows":[["提交时刻","8:00","8:20","8:25","8:30","8:35","8:40"],["预计运行 / min","60","35","20","25","5","10"]],"widths":[2.1,1,1,1,1,1,1]},"求每个作业首次开始执行的时刻、完成时刻、周转时间，以及平均作业周转时间。"],"hint":"纸上分两列写「已进入系统」和「还在外面等」。已进入的最多 4 个，只有它们能竞争同一个 CPU。","steps":[{"kind":"hd","text":"每次到达都看剩余时间和空位"},"8:20 时 J1 剩 40，J2 需 35，J2 抢占。8:25 时 J2 剩 30，J3 只需 20，J3 抢占。8:30 时 J3 剩 15，小于 J4 的 25，继续运行。此时 4 个名额已占满。","8:35 和 8:40 到达的 J5、J6 只能在系统外等。8:45 时 J3 完成，才腾出第一个名额。J5 先入，完成后再让 J6 入。最后依次执行 J4、J2、J1。",{"kind":"time","title":"CPU 执行顺序","history":{"CPU":[[0,20,"J1"],[20,25,"J2"],[25,45,"J3"],[45,50,"J5"],[50,60,"J6"],[60,85,"J4"],[85,115,"J2"],[115,155,"J1"]]},"notes":["只有 J1。到 8:20 它已运行 20 min，剩 40 min。","J2 只需 35 min，短于 J1 剩下的 40 min。执行 5 min 后，J2 还剩 30 min。","J3 只需 20 min，先抢占 J2。8:30 时 J3 只剩 15 min，J4 需 25 min。随后内存已满，J5、J6 只能在外等。","J3 结束，空出一个名额。先让只需 5 min 的 J5 进入并运行。","J5 结束，J6 进入，只需 10 min，先做完。","剩 J1、J2、J4，分别还需 40、30、25 min，选 J4。","J2 补完剩余 30 min。","J1 补完剩余 40 min，10:35 全部结束。"],"end":155,"stops":[0,20,25,45,50,60,85,115,155],"clock":true,"quant":5},{"kind":"hd","text":"用完成时刻减提交时刻"},{"kind":"table","cols":["作业","提交","进入系统","首次执行","完成","周转 / min"],"rows":[["J1","8:00","8:00","8:00","10:35","155"],["J2","8:20","8:20","8:20","9:55","95"],["J3","8:25","8:25","8:25","8:45","20"],["J4","8:30","8:30","9:00","9:25","55"],["J5","8:35","8:45","8:45","8:50","15"],["J6","8:40","8:50","8:50","9:00","20"]],"widths":[1,1.1,1.35,1.35,1.1,1.5]},"例如 J4 从 8:30 就已提交，到 9:00 才轮到它。9:25 − 8:30 = 55 min，其中有 30 min 在等待。"],"answer":"平均周转时间 = (155 + 95 + 20 + 55 + 15 + 20)/6 = 60 min。作业执行时间总和 155 min，正好从 8:00 到 10:35。","pitfall":"抢占只会让作业暂时交出 CPU，不会让它离开内存。J5 的 10 min 入场等待也要算进周转时间。","quiz":["8:35 时，J5 比正在运行的 J3 更短，CPU 接着执行谁？",["J3","J5","J4"],0,"这时 J1～J4 已在系统内。J5 还未取得名额，所以 J3 继续到 8:45。"]},{"idx":6,"group":2,"pg":243,"pages":[243],"num":8,"title":"信号量为什么会是负数","prompt":["有 n 个进程共享一个互斥段。情形一，每次只允许一个进程进入。情形二，最多允许 m 个进程同时进入，m ≤ n。比较两种情况下的信号量初值，并分别给出变化范围。"],"hint":"用允许同时进入的人数作初值。若所有 n 个进程都执行了一次 P，且还没有人执行 V，就得到最小值。","steps":[{"kind":"hd","text":"把 S 看成可用名额和排队情况的记录"},"按本课可取负值的记录型信号量，每个进程进入前执行 P，先把 S 减 1。减完若 S < 0，就阻塞排队。退出时执行 V，把 S 加 1，如果仍有等待者就唤醒一个。",{"kind":"hd","text":"用一个具体例子分清 0 和负数"},"设 n = 5，最多两人同时进入。最初有两个名额。让五个人依次申请，暂时无人退出。",{"kind":"table","cols":["发生的事","初始","第 1 人","第 2 人","第 3 人","第 4 人","第 5 人"],"rows":[["S 的值","2","1","0","−1","−2","−3"],["段内人数","0","1","2","2","2","2"],["等待人数","0","0","0","1","2","3"]],"widths":[1.55,1,1.1,1.1,1.1,1.1,1.1]},"当 S = 0，最后一个名额刚好用完，还没有人排队。当 S = −3，有三人等待。若一人退出并唤醒一人，S 从 −3 变成 −2。",{"kind":"hd","text":"把例子中的 2 换成 m，5 换成 n"},"设初值为 k，进入前的 P 和退出时的 V 配对。S = k − 已执行的 P 次数 + 已执行的 V 次数。所有人均未申请或已归还时为最大值 k，n 人都申请且无人归还时为最小值 k − n。",{"kind":"table","cols":["允许同时进入","初值","最小值","最大值","S 的范围"],"rows":[["1 人","1","1 − n","1","1 − n ≤ S ≤ 1"],["m 人","m","m − n","m","m − n ≤ S ≤ m"]],"widths":[1.6,1,1.1,1,2.1]}],"answer":"第一种的初值为 1，范围 [1 − n, 1]。第二种的初值为 m，范围 [m − n, m]。只有 m = 1 时两种初值相同。","pitfall":"取值范围包括两个端点。负数的绝对值表示阻塞进程数。例如只允许一个人进入，最坏也只能有 n − 1 个人排队。","quiz":["若 n = 8，m = 3，S 的最小值是多少？",["−8","0","−5"],2,"3 个名额用完后，还有 8 − 3 = 5 个进程等待，所以 S 最小为 −5。"],"lab":"sem"},{"idx":7,"group":3,"pg":116,"pages":[116],"num":10,"title":"快表命中、未命中和缺页怎么计时","prompt":["页式虚拟存储系统有快表。访问一次内存需 1 μs，向外存传送一个页面平均需 5 ms，快表命中率 75%，缺页中断率 10%。忽略快表本身的访问时间，求内存有效存取时间。"],"hint":"先统一为微秒。再假设发生 100 次访问，把这 100 次分成互不重叠的三组，逐组算时间。","steps":[{"kind":"hd","text":"命中快表也得读数据"},"快表存的是页号到页框号的对应关系。快表命中就直接读数据，用 1 μs。未命中要先查内存中的页表再读数据，用 2 μs。缺页还要做一次页面传送，5 ms = 5000 μs。",{"kind":"hd","text":"把 10% 的分母写清楚"},"按缺页次数占全部访问次数的比例计算。100 次中，75 次命中快表，25 次未命中。其中 10 次缺页，其余 15 次查页表后就能读数据。假设每次缺页多花一次传页时间，调入后直接访问数据。",{"kind":"table","cols":["访问路径","次数","每次时间 / μs","合计 / μs"],"rows":[["快表命中","75","1","75"],["快表未中，页在内存","15","1 + 1 = 2","30"],["快表未中，缺页","10","1 + 5000 + 1 = 5002","50020"]],"widths":[2.3,0.8,2.35,1.2]},{"kind":"hd","text":"加起来，除以总访问次数"},{"kind":"band","text":"T = (75 + 30 + 50020) / 100 = 501.25 μs"},"也可以算每次都要花的基础时间 0.75 × 1 + 0.25 × 2 = 1.25 μs，再加上平均缺页开销 0.10 × 5000 = 500 μs。",{"kind":"hd","text":"只有概率的分母改变才换公式"},"若课堂另行约定「在快表未命中的访问中，10% 缺页」，总体缺页概率才变成 0.25 × 0.10 = 2.5%。按同样的计时假设，此时为 1.25 + 0.025 × 5000 = 126.25 μs。"],"answer":"按题面缺页率占全部访问的定义、每次缺页额外传送一页，平均有效存取时间为 501.25 μs。","pitfall":"题面给出向外存传页的耗时。这里假设调入也用 5 ms，不另计脏页写回和重查页表。先写明假设，别把 10% 重复乘上 25%。","quiz":["100 次访问中有 75 次快表命中、10 次缺页。未命中但页已在内存的有几次？",["15 次","25 次","2.5 次"],0,"25 次未命中里已经包含了 10 次缺页。剩下 15 次只需要查页表并读数据。"],"refs":[{"title":"教材第 3 章 · 缺页中断率的定义","url":"https://oss0.changxianggu.com/book/chapter/269_9787040553048.pdf#page=22"},{"title":"加州大学伯克利分校 · 有效访问时间","url":"https://people.eecs.berkeley.edu/~kubitron/courses/cs194-24-S13/Lectures/lec16-MemoryDevices.pdf#page=5"}]},{"idx":8,"group":4,"pg":245,"pages":[245],"num":27,"title":"资源够用，申请就一定能批吗","prompt":["系统有三类资源，以下向量依次表示 R1、R2、R3，当前可用资源 Available = (1, 1, 2)。",{"kind":"table","cols":["进程","最大需求 Claim","已分配 Allocation"],"rows":[["P1","(3, 2, 2)","(1, 0, 0)"],["P2","(6, 1, 3)","(5, 1, 1)"],["P3","(3, 1, 4)","(2, 1, 1)"],["P4","(4, 2, 2)","(0, 0, 2)"]],"widths":[1.2,2.7,2.7]},"① 求各进程尚需的资源。② 判断初始状态是否安全。③ P2 申请 (1, 0, 1)。④ 在 P2 申请之后，P1 申请 (1, 0, 1)。⑤ 在 P1 申请之后，P3 申请 (0, 0, 1)。分别判断能否立即分配。"],"hint":"先逐项相减得 Need。把 Available 抄成草稿变量 Work。找一行 Need 的每个分量都不大于 Work，假设它完成，就把它的 Allocation 加回 Work。","steps":[{"kind":"hd","text":"算出 Need，再找第一个能完成的进程"},"Need = Claim − Allocation。例如 P2 为 (6, 1, 3) − (5, 1, 1) = (1, 0, 2)。下表按一种安全顺序列出了全部 Need。初始只有 P2 满足 Need ≤ Work。",{"kind":"table","cols":["选中","当前 Work","尚需 Need","归还 Allocation","新 Work"],"rows":[["P2","(1, 1, 2)","(1, 0, 2)","(5, 1, 1)","(6, 2, 3)"],["P1","(6, 2, 3)","(2, 2, 2)","(1, 0, 0)","(7, 2, 3)"],["P3","(7, 2, 3)","(1, 0, 3)","(2, 1, 1)","(9, 3, 4)"],["P4","(9, 3, 4)","(4, 2, 0)","(0, 0, 2)","(9, 3, 6)"]],"widths":[0.7,1.55,1.54,1.82,1.6],"compact":true},"模拟到最后四个进程都能完成，所以初始安全。检验用的 Work 只在草稿上变化，处理申请要回到真实的 Available。",{"kind":"hd","text":"每次申请都先比较，再试分配"},"先检查 Request ≤ Need 和 Request ≤ Available。均满足才试着将可用量和尚需量各减去请求量，将已分配量加上请求量，重新查安全性。若不安全，撤销本次试分配。","③ P2 可以获批。试分后 Available = (0, 1, 1)，P2 尚需 (0, 0, 1)，已持有 (6, 1, 2)。P2 仍可完成，归还后 Work = (6, 2, 3)，可接上表的 P1、P3、P4。","④ P1 需等待。此时 R1 只剩 0，申请却要 1。P1 申请未成功，Available 仍为 (0, 1, 1)。","⑤ P3 也要等待。试分后 Work = (0, 1, 0)。P2 还差一个 R3，其余进程都还需要 R1，没有任何一行能完成，必须回退。"],"answer":"初始安全，可取 P2 → P1 → P3 → P4。按题目先后次序，P2 可以分配，P1 因余量不足等待，P3 因试分后不安全等待。","pitfall":"Work 加回的是已经占有的 Allocation。安全性检查只是模拟，本题没有说 P2 已经实际运行结束或归还了资源。","quiz":["P2 获批后，P1 的申请未成功。轮到 P3 申请前，真实可用量是多少？",["(6, 2, 3)","(0, 1, 1)","(0, 1, 0)"],1,"P2 获批实际扣掉 (1, 0, 1)。P1 没拿到资源，不能继续扣。安全检查中的 (6, 2, 3) 也不能拿来当真实余额。"],"bank":[{"label":"初始状态","hist":[["P2","(1, 1, 2)","(1, 0, 2)","(5, 1, 1)","(6, 2, 3)"],["P1","(6, 2, 3)","(2, 2, 2)","(1, 0, 0)","(7, 2, 3)"],["P3","(7, 2, 3)","(1, 0, 3)","(2, 1, 1)","(9, 3, 4)"],["P4","(9, 3, 4)","(4, 2, 0)","(0, 0, 2)","(9, 3, 6)"]],"v":[1,1,2],"n":[[2,2,2],[1,0,2],[1,0,3],[4,2,0]],"a":[[1,0,0],[5,1,1],[2,1,1],[0,0,2]],"ok":true},{"label":"P2 试分后","hist":[["P2","(0, 1, 1)","(0, 0, 1)","(6, 1, 2)","(6, 2, 3)"],["P1","(6, 2, 3)","(2, 2, 2)","(1, 0, 0)","(7, 2, 3)"],["P3","(7, 2, 3)","(1, 0, 3)","(2, 1, 1)","(9, 3, 4)"],["P4","(9, 3, 4)","(4, 2, 0)","(0, 0, 2)","(9, 3, 6)"]],"v":[0,1,1],"n":[[2,2,2],[0,0,1],[1,0,3],[4,2,0]],"a":[[1,0,0],[6,1,2],[2,1,1],[0,0,2]],"ok":true},{"label":"P3 试分后","hist":[],"v":[0,1,0],"n":[[2,2,2],[0,0,1],[1,0,2],[4,2,0]],"a":[[1,0,0],[6,1,2],[2,1,2],[0,0,2]],"ok":false}]},{"idx":9,"group":4,"pg":245,"pages":[245],"num":28,"title":"已给 Need，怎样比较两次请求","prompt":["题干提到死锁检测，给出的表为尚需矩阵 Need、分配矩阵 Allocation，可用向量 Available = (1, 0, 2, 0)。",{"kind":"table","cols":["进程","尚需 Need","已分配 Allocation"],"rows":[["P1","(1, 1, 0, 0)","(3, 0, 1, 1)"],["P2","(0, 1, 1, 2)","(0, 1, 0, 0)"],["P3","(3, 1, 0, 0)","(1, 1, 1, 0)"],["P4","(0, 0, 1, 0)","(1, 1, 0, 1)"],["P5","(2, 1, 1, 0)","(0, 0, 0, 0)"]],"widths":[1.2,2.7,2.7]},"① 此时系统是否安全？② 若 P2 申请 (0, 0, 1, 0)，能否分配？③ 若 P5 申请 (0, 0, 1, 0)，能否分配？"],"hint":"第 27 题给的是最大需求，本题直接给了尚需量。各行逐项比较，开头注意可用向量的第二、四项都是 0。","steps":[{"kind":"hd","text":"先验证系统原来的状态"},"题目要判断能否安全分配，因此用给出的 Need 做安全性检查。先从 (1, 0, 2, 0) 出发，只有 P4 的 (0, 0, 1, 0) 可以满足。",{"kind":"table","cols":["选中","当前 Work","尚需 Need","归还 Allocation","新 Work"],"rows":[["P4","(1, 0, 2, 0)","(0, 0, 1, 0)","(1, 1, 0, 1)","(2, 1, 2, 1)"],["P1","(2, 1, 2, 1)","(1, 1, 0, 0)","(3, 0, 1, 1)","(5, 1, 3, 2)"],["P2","(5, 1, 3, 2)","(0, 1, 1, 2)","(0, 1, 0, 0)","(5, 2, 3, 2)"],["P3","(5, 2, 3, 2)","(3, 1, 0, 0)","(1, 1, 1, 0)","(6, 3, 4, 2)"],["P5","(6, 3, 4, 2)","(2, 1, 1, 0)","(0, 0, 0, 0)","(6, 3, 4, 2)"]],"widths":[0.7,1.55,1.54,1.82,1.6],"compact":true},{"kind":"hd","text":"分别从原状态试分"},"两问都用「若」开头，题面没有写「在上次申请之后」。先按独立情形处理。两次请求各自都不超过申请者的 Need 和原 Available。",{"kind":"table","cols":["单独试分给","新 Need","新 Allocation","新 Available"],"rows":[["P2","(0, 1, 0, 2)","(0, 1, 1, 0)","(1, 0, 1, 0)"],["P5","(2, 1, 0, 0)","(0, 0, 1, 0)","(1, 0, 1, 0)"]],"widths":[1.15,1.65,1.8,1.7]},"两种情况下都可以先让 P4、P1 完成，Work 依次变为 (2, 1, 1, 1)、(5, 1, 2, 2)，再让 P2、P3、P5 完成。由此可知，两种独立请求均安全。",{"kind":"hd","text":"若改成连续申请"},"假如已将资源实际分给 P2，又在无人归还时给 P5 试分，Work 只剩 (1, 0, 0, 0)。此时 P4 缺第三类资源，其他进程均缺第二类资源，P5 这次就应等待。"],"answer":"原状态安全，可用 P4 → P1 → P2 → P3 → P5。两问各自从初始状态检查时均可分配。若连续申请，则只能先批准 P2。","pitfall":"不安全表示无法保证所有进程顺利完成，不能直接断言已经死锁。严格的死锁检测要看当前未满足请求，这里按题给 Need 验安全性。","quiz":["初始 Work = (1, 0, 2, 0)，第一步能选择哪个进程？",["P1","P5","P4"],2,"P1、P5 都要第二类资源，可用量是 0。P4 只要第三类资源 1 个，可以满足。"],"bank":[{"label":"初始状态","hist":[["P4","(1, 0, 2, 0)","(0, 0, 1, 0)","(1, 1, 0, 1)","(2, 1, 2, 1)"],["P1","(2, 1, 2, 1)","(1, 1, 0, 0)","(3, 0, 1, 1)","(5, 1, 3, 2)"],["P2","(5, 1, 3, 2)","(0, 1, 1, 2)","(0, 1, 0, 0)","(5, 2, 3, 2)"],["P3","(5, 2, 3, 2)","(3, 1, 0, 0)","(1, 1, 1, 0)","(6, 3, 4, 2)"],["P5","(6, 3, 4, 2)","(2, 1, 1, 0)","(0, 0, 0, 0)","(6, 3, 4, 2)"]],"v":[1,0,2,0],"n":[[1,1,0,0],[0,1,1,2],[3,1,0,0],[0,0,1,0],[2,1,1,0]],"a":[[3,0,1,1],[0,1,0,0],[1,1,1,0],[1,1,0,1],[0,0,0,0]],"ok":true},{"label":"只给 P2","hist":[["P4","(1, 0, 1, 0)","(0, 0, 1, 0)","(1, 1, 0, 1)","(2, 1, 1, 1)"],["P1","(2, 1, 1, 1)","(1, 1, 0, 0)","(3, 0, 1, 1)","(5, 1, 2, 2)"],["P2","(5, 1, 2, 2)","(0, 1, 0, 2)","(0, 1, 1, 0)","(5, 2, 3, 2)"],["P3","(5, 2, 3, 2)","(3, 1, 0, 0)","(1, 1, 1, 0)","(6, 3, 4, 2)"],["P5","(6, 3, 4, 2)","(2, 1, 1, 0)","(0, 0, 0, 0)","(6, 3, 4, 2)"]],"v":[1,0,1,0],"n":[[1,1,0,0],[0,1,0,2],[3,1,0,0],[0,0,1,0],[2,1,1,0]],"a":[[3,0,1,1],[0,1,1,0],[1,1,1,0],[1,1,0,1],[0,0,0,0]],"ok":true},{"label":"只给 P5","hist":[["P4","(1, 0, 1, 0)","(0, 0, 1, 0)","(1, 1, 0, 1)","(2, 1, 1, 1)"],["P1","(2, 1, 1, 1)","(1, 1, 0, 0)","(3, 0, 1, 1)","(5, 1, 2, 2)"],["P2","(5, 1, 2, 2)","(0, 1, 1, 2)","(0, 1, 0, 0)","(5, 2, 2, 2)"],["P3","(5, 2, 2, 2)","(3, 1, 0, 0)","(1, 1, 1, 0)","(6, 3, 3, 2)"],["P5","(6, 3, 3, 2)","(2, 1, 0, 0)","(0, 0, 1, 0)","(6, 3, 4, 2)"]],"v":[1,0,1,0],"n":[[1,1,0,0],[0,1,1,2],[3,1,0,0],[0,0,1,0],[2,1,0,0]],"a":[[3,0,1,1],[0,1,0,0],[1,1,1,0],[1,1,0,1],[0,0,1,0]],"ok":true},{"label":"连续试分","hist":[],"v":[1,0,0,0],"n":[[1,1,0,0],[0,1,0,2],[3,1,0,0],[0,0,1,0],[2,1,0,0]],"a":[[3,0,1,1],[0,1,1,0],[1,1,1,0],[1,1,0,1],[0,0,1,0]],"ok":false}]},{"idx":10,"group":5,"pg":115,"pages":[115],"num":4,"title":"四种适配算法各选哪一块","prompt":["空闲区按地址从低到高排列。为方便记录，给它们编号 H1 至 H8，后续编号保持不变。",{"kind":"table","cols":["编号","H1","H2","H3","H4","H5","H6","H7","H8"],"rows":[["大小 / KB","10","4","20","18","7","9","12","15"]],"widths":[1.8,1,1,1,1,1,1,1,1]},"有两组连续存储区请求。① 12、10、9 KB。② 12、10、15、18 KB。分别使用最先适配、最优适配、最坏适配和下次适配，指出依次使用了哪些空闲区。"],"hint":"先写下八块原始大小。每分配一次，只改被选中的那块。换算法或换整组请求时，才重新抄最初的八个数。","steps":[{"kind":"hd","text":"先筛掉放不下的块，再决定怎么选"},"最先适配 FF 每次从头选第一个够大的。最优适配 BF 选够用的最小块。最坏适配 WF 选最大块。下次适配 NF 从上次扫描结束处接着向后找，必要时绕回开头。",{"kind":"hd","text":"序列一，每格写出分配前后的大小（KB）"},{"kind":"table","cols":["算法","申请 12","申请 10","申请 9"],"rows":[["最先适配 FF","H3(20→8)","H1(10→0)","H4(18→9)"],["最优适配 BF","H7(12→0)","H1(10→0)","H6(9→0)"],["最坏适配 WF","H3(20→8)","H4(18→8)","H8(15→6)"],["下次适配 NF","H3(20→8)","H4(18→8)","H6(9→0)"]],"widths":[1.5,1.4,1.4,1.4]},"例如 FF 先在 H3 划掉 12，余 8。接着从头找，10 正好用 H1。再从头找，H3 的 8 放不下 9，所以选 H4。NF 在 H4 分完 10 后继续向后找，第三次选 H6。",{"kind":"hd","text":"序列二，全部还原后重算"},{"kind":"table","cols":["算法","申请 12","申请 10","申请 15","申请 18"],"rows":[["最先适配 FF","H3(20→8)","H1(10→0)","H4(18→3)","无法分配"],["最优适配 BF","H7(12→0)","H1(10→0)","H8(15→0)","H4(18→0)"],["最坏适配 WF","H3(20→8)","H4(18→8)","H8(15→0)","无法分配"],["下次适配 NF","H3(20→8)","H4(18→8)","H8(15→0)","无法分配"]],"widths":[1.6,1.35,1.35,1.35,1.35]},"BF 连续匹配 12、10、15 KB 三块，保住了 H4 的 18 KB。FF 第三步已经把 18 切成 3，WF 和 NF 在第二步就把它切成了 8。"],"answer":"序列一均可满足。序列二只有最优适配能全部满足，依次选 H7、H1、H8、H4。其余三种都在申请 18 KB 时失败。","pitfall":"题目需要连续空间。空闲总量再大，只要找不到单块足够大的空闲区，就不能直接分配。","quiz":["序列一按下次适配，H3 和 H4 都剩 8 KB。接下来 9 KB 会放在哪里？",["H1","H6","H8"],1,"从 H4 的余区向后查。8 和 H5 的 7 都不够，H6 的 9 正好。此时不需要绕回 H1。"],"mem":[{"label":"序列1 · 最先适配","name":"FF","init":[10,4,20,18,7,9,12,15],"req":[12,10,9],"hist":[[12,3,20,8,[10,4,8,18,7,9,12,15]],[10,1,10,0,[0,4,8,18,7,9,12,15]],[9,4,18,9,[0,4,8,9,7,9,12,15]]]},{"label":"序列1 · 最优适配","name":"BF","init":[10,4,20,18,7,9,12,15],"req":[12,10,9],"hist":[[12,7,12,0,[10,4,20,18,7,9,0,15]],[10,1,10,0,[0,4,20,18,7,9,0,15]],[9,6,9,0,[0,4,20,18,7,0,0,15]]]},{"label":"序列1 · 最坏适配","name":"WF","init":[10,4,20,18,7,9,12,15],"req":[12,10,9],"hist":[[12,3,20,8,[10,4,8,18,7,9,12,15]],[10,4,18,8,[10,4,8,8,7,9,12,15]],[9,8,15,6,[10,4,8,8,7,9,12,6]]]},{"label":"序列1 · 下次适配","name":"NF","init":[10,4,20,18,7,9,12,15],"req":[12,10,9],"hist":[[12,3,20,8,[10,4,8,18,7,9,12,15]],[10,4,18,8,[10,4,8,8,7,9,12,15]],[9,6,9,0,[10,4,8,8,7,0,12,15]]]},{"label":"序列2 · 最先适配","name":"FF","init":[10,4,20,18,7,9,12,15],"req":[12,10,15,18],"hist":[[12,3,20,8,[10,4,8,18,7,9,12,15]],[10,1,10,0,[0,4,8,18,7,9,12,15]],[15,4,18,3,[0,4,8,3,7,9,12,15]],[18,null,null,null,[0,4,8,3,7,9,12,15]]]},{"label":"序列2 · 最优适配","name":"BF","init":[10,4,20,18,7,9,12,15],"req":[12,10,15,18],"hist":[[12,7,12,0,[10,4,20,18,7,9,0,15]],[10,1,10,0,[0,4,20,18,7,9,0,15]],[15,8,15,0,[0,4,20,18,7,9,0,0]],[18,4,18,0,[0,4,20,0,7,9,0,0]]]},{"label":"序列2 · 最坏适配","name":"WF","init":[10,4,20,18,7,9,12,15],"req":[12,10,15,18],"hist":[[12,3,20,8,[10,4,8,18,7,9,12,15]],[10,4,18,8,[10,4,8,8,7,9,12,15]],[15,8,15,0,[10,4,8,8,7,9,12,0]],[18,null,null,null,[10,4,8,8,7,9,12,0]]]},{"label":"序列2 · 下次适配","name":"NF","init":[10,4,20,18,7,9,12,15],"req":[12,10,15,18],"hist":[[12,3,20,8,[10,4,8,18,7,9,12,15]],[10,4,18,8,[10,4,8,8,7,9,12,15]],[15,8,15,0,[10,4,8,8,7,9,12,0]],[18,null,null,null,[10,4,8,8,7,9,12,0]]]}],"refs":[{"title":"教材第 3 章 · 四种适配算法","url":"https://oss0.changxianggu.com/book/chapter/269_9787040553048.pdf#page=13"}]},{"idx":11,"group":5,"pg":115,"pages":[115],"num":5,"title":"总量刚好够，为何仍会分配失败","prompt":["内存中有两个空闲区。低地址空闲区从 15 KB 开始，大小 100 KB。高地址空闲区从 125 KB 开始，大小 50 KB。中间有已占用区域。",{"kind":"table","cols":["空闲区","起始地址","结束地址（不含）","容量"],"rows":[["H1","15 KB","115 KB","100 KB"],["H2","125 KB","175 KB","50 KB"]],"widths":[1,1.3,2,1.3]},"作业依次申请 30、70、50 KB。分别按最先适配、最坏适配、最优适配分配。哪些算法可满足所有申请？为什么？"],"hint":"把两块余量写成 (H1, H2)。三个作业刚好用尽 150 KB，所以要留心第一刀切在哪块。","steps":[{"kind":"hd","text":"先把每一步后的余量写出来"},{"kind":"table","cols":["算法","原始 / KB","分 30 后","分 70 后","分 50 后"],"rows":[["最先 FF","(100, 50)","(70, 50)","(0, 50)","(0, 0)"],["最坏 WF","(100, 50)","(70, 50)","(0, 50)","(0, 0)"],["最优 BF","(100, 50)","(100, 20)","(30, 20)","失败"]],"widths":[1.3,1.3,1.25,1.25,1.2]},{"kind":"hd","text":"为什么最先和最坏恰好相同"},"对 30 KB 来说，第一块同时也是最大块，所以 FF 和 WF 都从 100 KB 切下 30 KB。第二个作业恰好拿走余下的 70 KB。最后还有完整的 50 KB 给第三个作业。",{"kind":"band","text":"H1 分成 30 + 70，H2 保留完整的 50。三次申请刚好满足。"},{"kind":"hd","text":"为什么最优适配反而失败"},"第一次 BF 选择能容纳 30 KB 的最小块，也就是 50 KB，剩 20 KB。接下来 70 KB 只能从 100 KB 中划，余 30 KB。两块被占用区隔开，不能拼成一块给最后一个作业。"],"answer":"最先适配、最坏适配均成功。最优适配的最后两块分别为 30 KB 和 20 KB，最大连续空间只有 30 KB，最后一次分配失败。","pitfall":"“最优”只表示当前这次选剩余最小的合适区。它不保证未来所有请求都能满足。这里没有引入内存紧凑操作。","quiz":["按最优适配分完前两个作业后，最大的连续空闲区多大？",["30 KB","50 KB","70 KB"],0,"余下的两个空闲区是 30 KB 和 20 KB，总和是 50 KB，但最大的一块只有 30 KB。"],"mem":[{"label":"最先适配","name":"FF","init":[100,50],"req":[30,70,50],"hist":[[30,1,100,70,[70,50]],[70,1,70,0,[0,50]],[50,2,50,0,[0,0]]]},{"label":"最坏适配","name":"WF","init":[100,50],"req":[30,70,50],"hist":[[30,1,100,70,[70,50]],[70,1,70,0,[0,50]],[50,2,50,0,[0,0]]]},{"label":"最优适配","name":"BF","init":[100,50],"req":[30,70,50],"hist":[[30,2,50,20,[100,20]],[70,1,100,30,[30,20]],[50,null,null,null,[30,20]]]}]},{"idx":12,"group":6,"pg":116,"pages":[116],"num":13,"title":"4 KB 的页，怎样拆十六进制地址","prompt":["某页式存储管理系统的逻辑地址长 16 位，每页 4096 B。已知第 0、1、2 页依次存放在第 10、12、14 号物理块中。",{"kind":"table","cols":["页号",0,1,2],"rows":[["物理块号（十进制）","10","12","14"]],"widths":[3,1,1,1]},"将逻辑地址 2F6AH 转成物理地址。"],"hint":"分页只改变高位的页号。先由页面大小算出低几位是页内偏移，再把页号拿去查表。后缀 H 表示十六进制。","steps":[{"kind":"hd","text":"算页内偏移占几位"},"4096 B = 2¹² B，所以偏移占低 12 位。每个十六进制数字正好占 4 位，12 位恰好是 3 个十六进制数字。逻辑地址共 16 位，剩下高 4 位表示页号。",{"kind":"band","text":"2F6AH = 2 × 1000H + F6AH"},{"kind":"hd","text":"拿页号查表，偏移原样保留"},"从右边数三个数字 F6A，剩下的 2 是页号。表中第 2 页放在十进制第 14 块，而十进制 14 写成十六进制是 E。",{"kind":"table","cols":["地址","高 4 位","低 12 位","组合结果"],"rows":[["逻辑地址","页号 2","F6AH","2F6AH"],["物理地址","块号 E","F6AH","EF6AH"]],"widths":[1.3,1.5,1.5,1.4]},{"kind":"hd","text":"用通式再核一遍"},"物理地址 = 页框号 × 页面大小 + 页内偏移。第 14 块的首地址为 14 × 4096 = 57344，写成十六进制是 E000H。加上 F6AH，得到 EF6AH。",{"kind":"band","text":"E000H + 0F6AH = EF6AH"}],"answer":"逻辑页号为 2，物理块号为 14（即 EH），偏移 F6AH 保持不变，物理地址为 EF6AH。","pitfall":"表里的 14 是十进制块号，不能直接在 F6A 前面拼上字符 14。下一题的页长变了，也就不能再直接截末三位。","quiz":["如果同一张页表中访问 1F6AH，物理地址应为哪一个？",["1F6AH","CF6AH","EF6AH"],1,"第 1 页对应十进制第 12 块，即 CH。保留偏移 F6AH，得到 CF6AH。"],"lab":"addr4"},{"idx":13,"group":6,"pg":116,"pages":[116],"num":15,"title":"1 KB 的页，缺少页框号怎么办","prompt":["用户编程空间为 32 页，页面大小 1 KB，内存为 16 KB。这个应用程序长 10 页。题目给出第 0～3 页的分配情况。",{"kind":"table","cols":["逻辑页号",0,1,2,3],"rows":[["物理页框号","4","7","8","10"]],"widths":[2,1,1,1,1]},"把逻辑地址 0AC5H 和 1AC5H 转换为十六进制物理地址。"],"hint":"1 KB 是 1024 B，即 400H。偏移有 10 位，并非整整三个十六进制数字。最稳妥的办法是用 400H 做除法，商是页号，余数是偏移。","steps":[{"kind":"hd","text":"先确定地址结构"},"32 页需要 5 位页号，每页 1024 B 需要 10 位偏移。物理内存有 16 个页框，所以物理页框号为 4 位。应用程序的有效页号为 0 至 9。",{"kind":"table","cols":["逻辑地址","按每页 400H 拆分","页号","偏移"],"rows":[["0AC5H","2 × 400H + 2C5H","2","2C5H"],["1AC5H","6 × 400H + 2C5H","6","2C5H"]],"widths":[1.35,2.7,0.85,1]},{"kind":"hd","text":"第一个地址能直接查出页框"},"0AC5H 的页号是 2，查表找到页框 8。用页框号乘页长，再加偏移。8 × 400H = 2000H。",{"kind":"band","text":"物理地址 = 2000H + 2C5H = 22C5H"},{"kind":"hd","text":"第二个地址先判断是否合法"},"1AC5H 的页号是 6，在 0 至 9 范围内，访问合法。题面只给了第 0～3 页的映射，无法从已知条件得到第 6 页的页框号。","若题意是只有 0～3 页在内存，则访问第 6 页会触发缺页中断。若调入页框 k，物理地址可写成 k × 400H + 2C5H。"],"answer":"0AC5H → 22C5H。1AC5H 位于合法的第 6 页，偏移 2C5H。未给第 6 页映射，具体物理地址待定。若尚未装入，则先处理缺页。","pitfall":"页号超出程序长度才是页号越界。页号合法但页面尚未在内存中，才是这里讨论的缺页。题里没有给调入后会选哪一帧。","quiz":["1AC5H 除以 400H，商和余数分别是什么？",["1 和 AC5H","6 和 2C5H","2 和 2C5H"],1,"6 × 400H = 1800H，1AC5H − 1800H = 2C5H。余数必须小于 400H。"],"lab":"addr1"},{"idx":14,"group":6,"pg":118,"pages":[118],"num":25,"title":"段地址先判界，再加基址","prompt":["给定下面的段表，表内数值与给出的位移均按十进制读。",{"kind":"table","cols":["段号",0,1,2,3,4],"rows":[["段首址","219","2300","90","1327","1952"],["段长","600","14","100","580","96"]],"widths":[1.65,1,1,1,1,1]},"求逻辑地址〈0, 430〉、〈3, 400〉、〈1, 1〉、〈2, 500〉、〈4, 42〉对应的物理地址，按十六进制表示。","附问采用段页式存储。任务分成 4 个等大段，题设写作「每段包含 8 个页表」，页大小 2 KB。求每段最大大小、任务最大逻辑空间，并拆分 5ABCH。"],"hint":"查段号找到段首址和段长。位移从 0 算起，只有位移小于段长，才用段首址加位移。最后一步再转十六进制。","steps":[{"kind":"hd","text":"五个地址逐个查表"},{"kind":"table","cols":["〈段号, 位移〉","比较段长","十进制计算","物理地址"],"rows":[["〈0, 430〉","430 < 600","219 + 430 = 649","289H"],["〈3, 400〉","400 < 580","1327 + 400 = 1727","6BFH"],["〈1, 1〉","1 < 14","2300 + 1 = 2301","8FDH"],["〈2, 500〉","500 ≥ 100","停止换算","越界"],["〈4, 42〉","42 < 96","1952 + 42 = 1994","7CAH"]],"widths":[1.65,1.55,2.15,1.2]},"以第一个为例，430 小于 600，通过检查。219 + 430 = 649 = 2 × 256 + 8 × 16 + 9，故写作 289H。第 2 段只允许位移 0～99，500 已越界。",{"kind":"hd","text":"同页附问，按每段页表有 8 项理解"},"若每段可寻址 8 页，每段为 8 × 2 KB = 16 KB，任务最大逻辑空间为 4 × 16 KB = 64 KB。段号占 2 位，段内页号占 3 位，页内偏移占 11 位。",{"kind":"band","text":"5ABCH = 0101 1010 1011 1100（二进制） → 01 / 011 / 01010111100"},"也可用除法。5ABCH 中先减去一段 4000H，剩 1ABCH。再减去 3 页共 1800H，余 2BCH。因此段号 1、段内页号 3、页内偏移 2BCH（700 B）。"],"answer":"依题序为 289H、6BFH、8FDH、越界、7CAH。附问按每段 8 页算，得 16 KB、64 KB 和〈1, 3, 2BCH〉。","pitfall":"段长为 L 的最后合法位移是 L − 1。附问若严格理解为每段有 8 张独立的页表，就缺少每张表的页表项数，不能直接确定段长。","quiz":["若访问〈1, 14〉，给定段表能否换算？",["可以，等于 2314","可以，等于 2300","越界"],2,"第 1 段长为 14，只允许位移 0 到 13。位移等于段长已经越界。"],"segments":[[219,600],[2300,14],[90,100],[1327,580],[1952,96]]},{"idx":15,"group":7,"pg":117,"pages":[117],"num":20,"title":"三种置换算法，四种页框数","prompt":["给定 20 次页面访问，按从左到右的顺序处理。",{"kind":"band","text":"1  2  3  4  2  1  5  6  2  1　　2  3  7  6  3  2  1  2  3  6"},"给进程分配 3、4、5、6 个页框时，分别用 FIFO、OPT 和 LRU，求各自缺页中断次数和缺页中断率。"],"hint":"默认每次重算时页框全空。纸上画 20 列，每访问一次填一列。页已在内存就记「中」，否则先记「缺」，只有没空位才需要选淘汰页。","steps":[{"kind":"hd","text":"记住三种算法各看哪个时刻"},"FIFO 淘汰最先装入的页，命中不改装入顺序。OPT 向右看，淘汰最晚再用或未来不再用的页。LRU 向左看，淘汰上次使用最早的页，命中也要更新最近使用时间。",{"kind":"hd","text":"先用 3 框做一次 FIFO"},{"kind":"table","cols":["页号","1","2","3","4","2","1","5","6","2","1","2","3","7","6","3","2","1","2","3","6"],"rows":[["框1","1","1","1","4","4","4","4","6","6","6","6","3","3","3","3","2","2","2","2","6"],["框2","·","2","2","2","2","1","1","1","2","2","2","2","7","7","7","7","1","1","1","1"],["框3","·","·","3","3","3","3","5","5","5","1","1","1","1","6","6","6","6","6","3","3"],["结果","缺","缺","缺","缺","中","缺","缺","缺","缺","缺","中","缺","缺","缺","中","缺","缺","中","缺","缺"]],"widths":[1.9,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"small":true},"第 4 次访问页 4，页 1 最早装入，换出 1。第 5 次访问页 2 命中。第 6 次访问页 1，FIFO 仍换掉最早装入的 2，LRU 则会换掉更久没用的 3。","同样在第 4 次访问，OPT 比较页 1、2、3 的下一次使用，分别在第 6、5、12 次，所以先换出 3。这样第 6 次访问页 1 就会命中。",{"kind":"hd","text":"每次都用缺页次数除以 20"},{"kind":"table","cols":["页框数","FIFO","OPT","LRU"],"rows":[["3","16 次，80%","11 次，55%","15 次，75%"],["4","14 次，70%","8 次，40%","10 次，50%"],["5","10 次，50%","7 次，35%","8 次，40%"],["6","10 次，50%","7 次，35%","7 次，35%"]],"widths":[1,1.65,1.65,1.65]},"检查表格时，可用每多一次缺页就增加 5 个百分点来验算。首次装入也要计入，例如 3 个空框装入 1、2、3 时，已经有了 3 次缺页。"],"answer":"按 3、4、5、6 框的顺序，FIFO 为 16、14、10、10 次，OPT 为 11、8、7、7 次，LRU 为 15、10、8、7 次。","pitfall":"访问次数始终是 20。不要把重复访问先删掉，也不要把「发生了置换的次数」直接当成「缺页次数」。","quiz":["3 个页框按 FIFO 执行，第 5 次访问页 2 命中。第 6 次访问页 1 时，换走谁？",["页 2","页 3","页 4"],0,"在第 4 次访问后，页 2 最早装入。第 5 次命中不会改变 FIFO 顺序，所以仍淘汰页 2。"],"paging":[{"label":"FIFO · 3 框","alg":"FIFO","size":3,"hist":[[1,[1,null,null],1,null],[2,[1,2,null],1,null],[3,[1,2,3],1,null],[4,[4,2,3],1,1],[2,[4,2,3],0,null],[1,[4,1,3],1,2],[5,[4,1,5],1,3],[6,[6,1,5],1,4],[2,[6,2,5],1,1],[1,[6,2,1],1,5],[2,[6,2,1],0,null],[3,[3,2,1],1,6],[7,[3,7,1],1,2],[6,[3,7,6],1,1],[3,[3,7,6],0,null],[2,[2,7,6],1,3],[1,[2,1,6],1,7],[2,[2,1,6],0,null],[3,[2,1,3],1,6],[6,[6,1,3],1,2]]},{"label":"OPT · 3 框","alg":"OPT","size":3,"hist":[[1,[1,null,null],1,null],[2,[1,2,null],1,null],[3,[1,2,3],1,null],[4,[1,2,4],1,3],[2,[1,2,4],0,null],[1,[1,2,4],0,null],[5,[1,2,5],1,4],[6,[1,2,6],1,5],[2,[1,2,6],0,null],[1,[1,2,6],0,null],[2,[1,2,6],0,null],[3,[3,2,6],1,1],[7,[3,7,6],1,2],[6,[3,7,6],0,null],[3,[3,7,6],0,null],[2,[3,2,6],1,7],[1,[3,2,1],1,6],[2,[3,2,1],0,null],[3,[3,2,1],0,null],[6,[6,2,1],1,3]]},{"label":"LRU · 3 框","alg":"LRU","size":3,"hist":[[1,[1,null,null],1,null],[2,[1,2,null],1,null],[3,[1,2,3],1,null],[4,[4,2,3],1,1],[2,[4,2,3],0,null],[1,[4,2,1],1,3],[5,[5,2,1],1,4],[6,[5,6,1],1,2],[2,[5,6,2],1,1],[1,[1,6,2],1,5],[2,[1,6,2],0,null],[3,[1,3,2],1,6],[7,[7,3,2],1,1],[6,[7,3,6],1,2],[3,[7,3,6],0,null],[2,[2,3,6],1,7],[1,[2,3,1],1,6],[2,[2,3,1],0,null],[3,[2,3,1],0,null],[6,[2,3,6],1,1]]},{"label":"FIFO · 4 框","alg":"FIFO","size":4,"hist":[[1,[1,null,null,null],1,null],[2,[1,2,null,null],1,null],[3,[1,2,3,null],1,null],[4,[1,2,3,4],1,null],[2,[1,2,3,4],0,null],[1,[1,2,3,4],0,null],[5,[5,2,3,4],1,1],[6,[5,6,3,4],1,2],[2,[5,6,2,4],1,3],[1,[5,6,2,1],1,4],[2,[5,6,2,1],0,null],[3,[3,6,2,1],1,5],[7,[3,7,2,1],1,6],[6,[3,7,6,1],1,2],[3,[3,7,6,1],0,null],[2,[3,7,6,2],1,1],[1,[1,7,6,2],1,3],[2,[1,7,6,2],0,null],[3,[1,3,6,2],1,7],[6,[1,3,6,2],0,null]]},{"label":"OPT · 4 框","alg":"OPT","size":4,"hist":[[1,[1,null,null,null],1,null],[2,[1,2,null,null],1,null],[3,[1,2,3,null],1,null],[4,[1,2,3,4],1,null],[2,[1,2,3,4],0,null],[1,[1,2,3,4],0,null],[5,[1,2,3,5],1,4],[6,[1,2,3,6],1,5],[2,[1,2,3,6],0,null],[1,[1,2,3,6],0,null],[2,[1,2,3,6],0,null],[3,[1,2,3,6],0,null],[7,[7,2,3,6],1,1],[6,[7,2,3,6],0,null],[3,[7,2,3,6],0,null],[2,[7,2,3,6],0,null],[1,[1,2,3,6],1,7],[2,[1,2,3,6],0,null],[3,[1,2,3,6],0,null],[6,[1,2,3,6],0,null]]},{"label":"LRU · 4 框","alg":"LRU","size":4,"hist":[[1,[1,null,null,null],1,null],[2,[1,2,null,null],1,null],[3,[1,2,3,null],1,null],[4,[1,2,3,4],1,null],[2,[1,2,3,4],0,null],[1,[1,2,3,4],0,null],[5,[1,2,5,4],1,3],[6,[1,2,5,6],1,4],[2,[1,2,5,6],0,null],[1,[1,2,5,6],0,null],[2,[1,2,5,6],0,null],[3,[1,2,3,6],1,5],[7,[1,2,3,7],1,6],[6,[6,2,3,7],1,1],[3,[6,2,3,7],0,null],[2,[6,2,3,7],0,null],[1,[6,2,3,1],1,7],[2,[6,2,3,1],0,null],[3,[6,2,3,1],0,null],[6,[6,2,3,1],0,null]]},{"label":"FIFO · 5 框","alg":"FIFO","size":5,"hist":[[1,[1,null,null,null,null],1,null],[2,[1,2,null,null,null],1,null],[3,[1,2,3,null,null],1,null],[4,[1,2,3,4,null],1,null],[2,[1,2,3,4,null],0,null],[1,[1,2,3,4,null],0,null],[5,[1,2,3,4,5],1,null],[6,[6,2,3,4,5],1,1],[2,[6,2,3,4,5],0,null],[1,[6,1,3,4,5],1,2],[2,[6,1,2,4,5],1,3],[3,[6,1,2,3,5],1,4],[7,[6,1,2,3,7],1,5],[6,[6,1,2,3,7],0,null],[3,[6,1,2,3,7],0,null],[2,[6,1,2,3,7],0,null],[1,[6,1,2,3,7],0,null],[2,[6,1,2,3,7],0,null],[3,[6,1,2,3,7],0,null],[6,[6,1,2,3,7],0,null]]},{"label":"OPT · 5 框","alg":"OPT","size":5,"hist":[[1,[1,null,null,null,null],1,null],[2,[1,2,null,null,null],1,null],[3,[1,2,3,null,null],1,null],[4,[1,2,3,4,null],1,null],[2,[1,2,3,4,null],0,null],[1,[1,2,3,4,null],0,null],[5,[1,2,3,4,5],1,null],[6,[1,2,3,6,5],1,4],[2,[1,2,3,6,5],0,null],[1,[1,2,3,6,5],0,null],[2,[1,2,3,6,5],0,null],[3,[1,2,3,6,5],0,null],[7,[1,2,3,6,7],1,5],[6,[1,2,3,6,7],0,null],[3,[1,2,3,6,7],0,null],[2,[1,2,3,6,7],0,null],[1,[1,2,3,6,7],0,null],[2,[1,2,3,6,7],0,null],[3,[1,2,3,6,7],0,null],[6,[1,2,3,6,7],0,null]]},{"label":"LRU · 5 框","alg":"LRU","size":5,"hist":[[1,[1,null,null,null,null],1,null],[2,[1,2,null,null,null],1,null],[3,[1,2,3,null,null],1,null],[4,[1,2,3,4,null],1,null],[2,[1,2,3,4,null],0,null],[1,[1,2,3,4,null],0,null],[5,[1,2,3,4,5],1,null],[6,[1,2,6,4,5],1,3],[2,[1,2,6,4,5],0,null],[1,[1,2,6,4,5],0,null],[2,[1,2,6,4,5],0,null],[3,[1,2,6,3,5],1,4],[7,[1,2,6,3,7],1,5],[6,[1,2,6,3,7],0,null],[3,[1,2,6,3,7],0,null],[2,[1,2,6,3,7],0,null],[1,[1,2,6,3,7],0,null],[2,[1,2,6,3,7],0,null],[3,[1,2,6,3,7],0,null],[6,[1,2,6,3,7],0,null]]},{"label":"FIFO · 6 框","alg":"FIFO","size":6,"hist":[[1,[1,null,null,null,null,null],1,null],[2,[1,2,null,null,null,null],1,null],[3,[1,2,3,null,null,null],1,null],[4,[1,2,3,4,null,null],1,null],[2,[1,2,3,4,null,null],0,null],[1,[1,2,3,4,null,null],0,null],[5,[1,2,3,4,5,null],1,null],[6,[1,2,3,4,5,6],1,null],[2,[1,2,3,4,5,6],0,null],[1,[1,2,3,4,5,6],0,null],[2,[1,2,3,4,5,6],0,null],[3,[1,2,3,4,5,6],0,null],[7,[7,2,3,4,5,6],1,1],[6,[7,2,3,4,5,6],0,null],[3,[7,2,3,4,5,6],0,null],[2,[7,2,3,4,5,6],0,null],[1,[7,1,3,4,5,6],1,2],[2,[7,1,2,4,5,6],1,3],[3,[7,1,2,3,5,6],1,4],[6,[7,1,2,3,5,6],0,null]]},{"label":"OPT · 6 框","alg":"OPT","size":6,"hist":[[1,[1,null,null,null,null,null],1,null],[2,[1,2,null,null,null,null],1,null],[3,[1,2,3,null,null,null],1,null],[4,[1,2,3,4,null,null],1,null],[2,[1,2,3,4,null,null],0,null],[1,[1,2,3,4,null,null],0,null],[5,[1,2,3,4,5,null],1,null],[6,[1,2,3,4,5,6],1,null],[2,[1,2,3,4,5,6],0,null],[1,[1,2,3,4,5,6],0,null],[2,[1,2,3,4,5,6],0,null],[3,[1,2,3,4,5,6],0,null],[7,[1,2,3,7,5,6],1,4],[6,[1,2,3,7,5,6],0,null],[3,[1,2,3,7,5,6],0,null],[2,[1,2,3,7,5,6],0,null],[1,[1,2,3,7,5,6],0,null],[2,[1,2,3,7,5,6],0,null],[3,[1,2,3,7,5,6],0,null],[6,[1,2,3,7,5,6],0,null]]},{"label":"LRU · 6 框","alg":"LRU","size":6,"hist":[[1,[1,null,null,null,null,null],1,null],[2,[1,2,null,null,null,null],1,null],[3,[1,2,3,null,null,null],1,null],[4,[1,2,3,4,null,null],1,null],[2,[1,2,3,4,null,null],0,null],[1,[1,2,3,4,null,null],0,null],[5,[1,2,3,4,5,null],1,null],[6,[1,2,3,4,5,6],1,null],[2,[1,2,3,4,5,6],0,null],[1,[1,2,3,4,5,6],0,null],[2,[1,2,3,4,5,6],0,null],[3,[1,2,3,4,5,6],0,null],[7,[1,2,3,7,5,6],1,4],[6,[1,2,3,7,5,6],0,null],[3,[1,2,3,7,5,6],0,null],[2,[1,2,3,7,5,6],0,null],[1,[1,2,3,7,5,6],0,null],[2,[1,2,3,7,5,6],0,null],[3,[1,2,3,7,5,6],0,null],[6,[1,2,3,7,5,6],0,null]]}]},{"idx":16,"group":7,"pg":117,"pages":[117],"num":21,"title":"先把地址改成页号，再算缺页率","prompt":["进程依次访问以下 12 个字节地址。页面大小为 100 B。",{"kind":"band","text":"10  11  104  170  73  305　　180  240  244  445  467  366"},"① 写出页号访问序列。② 若分得 3 个页框，采用 FIFO 和 LRU，分别计算缺页中断率。"],"hint":"先做整数除法，页号 = 地址 ÷ 100 向下取整。页号从 0 开始。保留全部 12 次访问记录，初始页框为空。","steps":[{"kind":"hd","text":"先换成页号，按次序写全"},{"kind":"table","cols":["地址",10,11,104,170,73,305,180,240,244,445,467,366],"rows":[["页号","0","0","1","1","0","3","1","2","2","4","4","3"]],"widths":[1.65,1,1,1,1,1,1,1,1,1,1,1,1],"small":true},"例如 10 和 11 都属于 0 页，104 和 170 都属于 1 页，305 和 366 都属于 3 页。重复页可能命中，也会影响 LRU 的使用先后。",{"kind":"hd","text":"FIFO 看装入时间"},{"kind":"table","cols":["页号","0","0","1","1","0","3","1","2","2","4","4","3"],"rows":[["框1","0","0","0","0","0","0","0","2","2","2","2","2"],["框2","·","·","1","1","1","1","1","1","1","4","4","4"],["框3","·","·","·","·","·","3","3","3","3","3","3","3"],["结果","缺","中","缺","中","中","缺","中","缺","中","缺","中","中"]],"widths":[1.9,1,1,1,1,1,1,1,1,1,1,1,1],"small":true},"页 0、1、3 先后装入。第 8 次访问页 2 淘汰 0，第 10 次访问页 4 淘汰 1。最后访问页 3 时它还在。缺页发生在第 1、3、6、8、10 次。",{"kind":"hd","text":"LRU 看最后一次使用时间"},{"kind":"table","cols":["页号","0","0","1","1","0","3","1","2","2","4","4","3"],"rows":[["框1","0","0","0","0","0","0","0","2","2","2","2","2"],["框2","·","·","1","1","1","1","1","1","1","1","1","3"],["框3","·","·","·","·","·","3","3","3","3","4","4","4"],["结果","缺","中","缺","中","中","缺","中","缺","中","缺","中","缺"]],"widths":[1.9,1,1,1,1,1,1,1,1,1,1,1,1],"small":true},"第 10 次访问前，页 3 最后用在第 6 次，页 1 用在第 7 次，页 2 用在第 9 次，所以先淘汰 3。第 12 次又要页 3，必须重新装入，恰好多一次缺页。"],"answer":"页号序列为 0、0、1、1、0、3、1、2、2、4、4、3。FIFO 缺 5 次，5/12 ≈ 41.67%。LRU 缺 6 次，6/12 = 50%。","pitfall":"本题 LRU 比 FIFO 多一次缺页。具体结果取决于序列，不能先认定 LRU 总会更好。","quiz":["第 10 次访问地址 445，LRU 应淘汰哪一页？",["页 1","页 2","页 3"],2,"比较第 6、7、9 次使用过的页 3、1、2。最后使用位置最靠左的是页 3。"],"paging":[{"label":"FIFO · 3 框","alg":"FIFO","size":3,"hist":[[0,[0,null,null],1,null],[0,[0,null,null],0,null],[1,[0,1,null],1,null],[1,[0,1,null],0,null],[0,[0,1,null],0,null],[3,[0,1,3],1,null],[1,[0,1,3],0,null],[2,[2,1,3],1,0],[2,[2,1,3],0,null],[4,[2,4,3],1,1],[4,[2,4,3],0,null],[3,[2,4,3],0,null]]},{"label":"LRU · 3 框","alg":"LRU","size":3,"hist":[[0,[0,null,null],1,null],[0,[0,null,null],0,null],[1,[0,1,null],1,null],[1,[0,1,null],0,null],[0,[0,1,null],0,null],[3,[0,1,3],1,null],[1,[0,1,3],0,null],[2,[2,1,3],1,0],[2,[2,1,3],0,null],[4,[2,1,4],1,3],[4,[2,1,4],0,null],[3,[2,3,4],1,1]]}]},{"idx":17,"group":8,"pg":155,"pages":[155],"num":12,"title":"从 143 出发，怎样确定扫描方向","prompt":["磁盘共有 200 个柱面，编号 0～199。移动臂现在位于 143，刚完成 125 号柱面的请求。待服务的队列依次为",{"kind":"band","text":"86，147，91，177，94，150，102，175，130"},"分别使用先来先服务（FCFS）、最短查找时间优先（SSTF）、双向扫描、电梯调度，写出移动顺序和移动总量。"],"hint":"先画数轴。刚才在 125，现在在 143，说明扫描初始方向向大号。125 只用来判断方向，距离从 143 开始算。","steps":[{"kind":"hd","text":"先来先服务 FCFS，按队列原顺序"},{"kind":"route","route":[143,86,147,91,177,94,150,102,175,130],"hops":[57,61,56,86,83,56,48,73,45],"total":565,"alg":"FCFS"},{"kind":"hd","text":"最短查找时间优先 SSTF，每步重选最近者"},{"kind":"route","route":[143,147,150,130,102,94,91,86,175,177],"hops":[4,3,20,28,8,3,5,89,2],"total":162,"alg":"SSTF"},"从 143 先到 147，再到 150。此时 130 距离 20，175 距离 25，因而选 130。之后每次都用新位置重新判断。",{"kind":"hd","text":"双向扫描 SCAN，到边界才折返"},{"kind":"route","route":[143,147,150,175,177,199,130,102,94,91,86],"hops":[4,3,25,2,22,69,28,8,3,5],"total":169,"alg":"SCAN"},"先向上到 199，再向下到最后一个请求 86。可合并为 (199 − 143) + (199 − 86) = 169。",{"kind":"hd","text":"电梯调度按 LOOK，前方没有请求就折返"},{"kind":"route","route":[143,147,150,175,177,130,102,94,91,86],"hops":[4,3,25,2,47,28,8,3,5],"total":125,"alg":"LOOK"},"最大请求是 177，按 LOOK 直接在 177 返回。总量为 (177 − 143) + (177 − 86) = 125。"],"answer":"按 FCFS、SSTF、双向扫描 SCAN、电梯 LOOK 的顺序，分别移动 565、162、169、125 个柱面。","pitfall":"题目将双向扫描和电梯分开问，本讲义据此区分两种折返规则。最后一个请求服务完成后停止计数。199 是折返点，并非新增请求。","quiz":["为什么 SCAN 比 LOOK 多走 44 个柱面？",["多服务了 44 个请求","多走了 177 到 199 的往返","多算了 125 到 143"],1,"从 177 到 199 多走 22，再回来又多走 22，一共 44。"],"disk":[{"kind":"route","route":[143,86,147,91,177,94,150,102,175,130],"hops":[57,61,56,86,83,56,48,73,45],"total":565,"alg":"FCFS"},{"kind":"route","route":[143,147,150,130,102,94,91,86,175,177],"hops":[4,3,20,28,8,3,5,89,2],"total":162,"alg":"SSTF"},{"kind":"route","route":[143,147,150,175,177,199,130,102,94,91,86],"hops":[4,3,25,2,22,69,28,8,3,5],"total":169,"alg":"SCAN"},{"kind":"route","route":[143,147,150,175,177,130,102,94,91,86],"hops":[4,3,25,2,47,28,8,3,5],"total":125,"alg":"LOOK"}],"refs":[{"title":"伊利诺伊大学芝加哥分校 · SCAN 与 LOOK 的折返位置","url":"https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/10_MassStorage.html"}]},{"idx":18,"group":8,"pg":155,"pages":[155],"num":14,"title":"方向向小号，最近的请求却在右边","prompt":["磁头当前位于 100 号柱面，正朝柱面号减小的方向移动。读写请求依次为",{"kind":"band","text":"190，10，160，80，90，125，30，20，29，140，25"},"用最短查找时间优先和电梯调度两种算法，分别计算移动臂所经过的柱面数。"],"hint":"在纸上把小于 100 和大于 100 的请求各排一列。SSTF 每步只看最近距离，电梯调度则先处理当前方向上的请求。","steps":[{"kind":"hd","text":"SSTF 的关键一步在 80 号柱面"},"从 100 开始，最近的是 90，接着是 80。此时往左到 30 要走 50，往右到 125 只要 45，所以立即改向去 125。之后到 140、160、190，再回头处理剩下的小号请求。",{"kind":"route","route":[100,90,80,125,140,160,190,30,29,25,20,10],"hops":[10,10,45,15,20,30,160,1,4,5,10],"total":310,"alg":"SSTF"},"也可把方向相同的连续移动合并，到 80、190、10 为止共三段。",{"kind":"band","text":"(100 − 80) + (190 − 80) + (190 − 10) = 20 + 110 + 180 = 310"},{"kind":"hd","text":"电梯调度按 LOOK 保持方向"},"往小号方向还有 30 等请求，所以到 80 后继续往下走，直到最小请求 10 再折返，最后到最大请求 190。",{"kind":"route","route":[100,90,80,30,29,25,20,10,125,140,160,190],"hops":[10,10,50,1,4,5,10,115,15,20,30],"total":270,"alg":"LOOK"},{"kind":"band","text":"(100 − 10) + (190 − 10) = 90 + 180 = 270"}],"answer":"SSTF 移动 310 个柱面。按到最后一个请求即折返的电梯调度，移动 270 个柱面。","pitfall":"若课堂把电梯定义为必须扫到物理端点的 SCAN，且最小柱面编号是 0，则改为 100 → 0 → 190，合计 290。写出折返点便于区分。","quiz":["已经按 SSTF 经过 100、90、80。下一个请求是哪一个？",["125","30","140"],0,"当前磁头在 80。从这里到 125 只差 45，到 30 差 50，因此先去 125。"],"disk":[{"kind":"route","route":[100,90,80,125,140,160,190,30,29,25,20,10],"hops":[10,10,45,15,20,30,160,1,4,5,10],"total":310,"alg":"SSTF"},{"kind":"route","route":[100,90,80,30,29,25,20,10,125,140,160,190],"hops":[10,10,50,1,4,5,10,115,15,20,30],"total":270,"alg":"LOOK"}],"refs":[{"title":"伊利诺伊大学芝加哥分校 · SCAN 与 LOOK 的折返位置","url":"https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/10_MassStorage.html"}]},{"idx":19,"group":8,"pg":155,"pages":[155],"num":15,"title":"没有写最大柱面号，怎样作答","prompt":["磁头从第 100 号柱面出发，正向柱面号增大的方向移动。请求依次为",{"kind":"band","text":"23，376，205，132，19，61，190，398，29，4，18，40"},"按先来先服务、最短查找时间优先、双向扫描三种算法，求移动臂经过的柱面数。题目未给出最大柱面号。"],"hint":"先完成两种无需边界的算法。对双向扫描，在数轴右端写一个变量 M 代表磁盘最大柱面号，区分最大请求与物理边界。","steps":[{"kind":"hd","text":"按给出的顺序计算 FCFS"},{"kind":"route","route":[100,23,376,205,132,19,61,190,398,29,4,18,40],"hops":[77,353,171,73,113,42,129,208,369,25,14,22],"total":1596,"alg":"FCFS"},"开头三段为 |100 − 23| = 77、|23 − 376| = 353、|376 − 205| = 171。后续照此累加。",{"kind":"hd","text":"SSTF 的折返发生在哪里"},{"kind":"route","route":[100,132,190,205,61,40,29,23,19,18,4,376,398],"hops":[32,58,15,144,21,11,6,4,1,14,372,22],"total":700,"alg":"SSTF"},"在 205 处，到 61 还要 144，到 376 要 171，先去 61。整条路线也可缩为 100 → 205 → 4 → 398，移动 105 + 201 + 394 = 700。",{"kind":"hd","text":"双向扫描 SCAN，先写通式"},"向上先服务 132、190、205、376、398，继续到磁盘最大柱面 M，再向下服务 61、40、29、23、19、18、4。所有请求至此已完成。",{"kind":"band","text":"移动总量 = (M − 100) + (M − 4) = 2M − 104，M ≥ 398"},"若另给磁盘有 400 个柱面，编号 0～399，才可代入 M = 399 得 694。若约定最大请求处就折返（LOOK），代 398 得 692。"],"answer":"FCFS 为 1596，SSTF 为 700。严格 SCAN 为 2M − 104 个柱面，题干不足以唯一确定数值。按最远请求折返时为 692。","pitfall":"398 是最大的请求号，不能据此断定磁盘的最大柱面是 398 或 399。上一题或其他题给出的磁盘大小不能直接移用。","quiz":["若补充最大柱面号 M = 499，严格 SCAN 共走多少？",["692","694","894"],2,"从 100 到 499 走 399，再从 499 到 4 走 495，合计 894。"],"disk":[{"kind":"route","route":[100,23,376,205,132,19,61,190,398,29,4,18,40],"hops":[77,353,171,73,113,42,129,208,369,25,14,22],"total":1596,"alg":"FCFS"},{"kind":"route","route":[100,132,190,205,61,40,29,23,19,18,4,376,398],"hops":[32,58,15,144,21,11,6,4,1,14,372,22],"total":700,"alg":"SSTF"},{"kind":"route","route":[100,132,190,205,376,398,399,61,40,29,23,19,18,4],"hops":[32,58,15,171,22,1,338,21,11,6,4,1,14],"total":694,"alg":"SCAN"},{"kind":"route","route":[100,132,190,205,376,398,61,40,29,23,19,18,4],"hops":[32,58,15,171,22,337,21,11,6,4,1,14],"total":692,"alg":"LOOK"}],"refs":[{"title":"伊利诺伊大学芝加哥分校 · SCAN 与 LOOK 的折返位置","url":"https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/10_MassStorage.html"}]}]}</script>
+<script>
+'use strict';
+
+
+const $=id=>document.getElementById(id),D=JSON.parse($('material').textContent),all=D.q;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),loc=q=>'P'+q.pages.join('–')+'　第 '+q.num+' 题';
+const glyphs={
+book:'<path d="M12 6c-2-2-6-2-10-2v15c4 0 8 0 10 2 2-2 6-2 10-2V4c-4 0-8 0-10 2zm0 0v15"/>',
+next:'<path d="m9 5 7 7-7 7"/>',prev:'<path d="m15 5-7 7 7 7"/>',
+menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+share:'<path d="M9.5 14.5l5-5M8 10l-2.5 2.5a4.95 4.95 0 007 7L15 17m1-3l2.5-2.5a4.95 4.95 0 00-7-7L9 7" stroke-linecap="round"/>',
+done:'<path d="m5 12 4 4L19 6"/>',
+flag:'<path d="M5 21V4c7-5 7 5 15 0v11c-7 5-8-5-15 0"/>',
+edit:'<path d="M14 5 19 10 9 20 3 21 4 15zM15 4l2-2 5 5-2 2"/>',
+run:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/>',
+notes:'<path d="M7 3h12v18H5V3h2M9 8h6m-6 4h6m-6 4h4"/>',
+reset:'<path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .5 6"/>',
+go:'<path d="M3 12h18m-7-7 7 7-7 7"/>'
+};
+const icon=(k,n=17)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">${glyphs[k]}</svg>`;
+const button=(act,txt,style='btn',opt='')=>`<button type="button" class="${style}" data-a="${act}" ${opt}>${txt}</button>`;
+const opt=(idx,txt,selected=false)=>`<option value="${esc(idx)}" ${selected?'selected':''}>${esc(txt)}</option>`;
+const vec=a=>'('+a.join(', ')+')';
+const unitColor=s=>/\d$/.test(s)?'k'+(Number(s.slice(-1))-1):'k'+(s.charCodeAt(0)-65);
+const memoryKey="os-review-study-v1";
+let st={marks:{},notes:{},responses:{},last:1},canStore=true;
+try{Object.assign(st,JSON.parse(localStorage.getItem(memoryKey)||'{}'))}catch{canStore=false}
+function save(){
+ try{localStorage.setItem(memoryKey,JSON.stringify(st))}catch{canStore=false}
+ $('foot').textContent=(canStore?'练习记录和笔记仅保存在当前浏览器中。':'当前浏览器未启用本地存储，本次记录只在打开期间有效。');
+}
+let q,tab,lab,openGroups=new Set(),activeQuiz={};
+const isNarrow=()=>matchMedia('(max-width:880px)').matches;
+$('brandIcon').innerHTML=icon('book',20);
+$('scope').innerHTML=icon('notes',16)+'题型总览';
+$('again').innerHTML=icon('flag',16)+'待复习';
+function side(on){
+ document.body.classList.toggle('menu',on);
+ if(isNarrow()){$('side').inert=!on;$('shell').inert=on}
+ else{$('side').inert=false;$('shell').inert=false}
+ if(on)$('closeSide').focus();else if(isNarrow())document.querySelector('[data-a="menu"]')?.focus({preventScroll:true});
+}
+matchMedia('(max-width:880px)').addEventListener('change',()=>side(false));
+$('closeSide').onclick=$('shade').onclick=()=>side(false);
+function status(){
+ const values=all.map(x=>st.marks[x.idx]);
+ const done=values.filter(m=>m===2).length,again=values.filter(m=>m===1).length;
+ $('meterVal').style.width=done/all.length*100+'%';
+ $('progressLabel').textContent=`已掌握 ${done} / 19`;
+ $('countAgain').textContent=`待复习 ${again}`;
+}
+function showNav(){
+ status();
+ $('topics').innerHTML=D.groups.map((t,i)=>{
+   const rows=all.filter(x=>x.group===i),open=openGroups.has(i),n=rows.filter(x=>st.marks[x.idx]===2).length;
+   return `<section>${button('group:'+i,`<span class="gno">${pad(i+1)}</span>${esc(t)}<span class="count">${n}/${rows.length}</span>${icon('next',14)}`,'ghead '+(open?'on':''),'aria-expanded="'+open+'"')}${open?rows.map(v=>{
+    const mark=st.marks[v.idx];
+    return button('q:'+v.idx,`<span>${loc(v)}</span><span class="stat" aria-label="${mark===2?'已掌握':mark===1?'待复习':'未标记'}">${mark===2?icon('done',16):mark===1?icon('flag',14):''}</span>`,'lessonBtn '+(v===q?'sel':''),v===q?'aria-current="page"':'')
+   }).join(''):''}</section>`;
+ }).join('');
+}
+function showMarks(){
+ let m=st.marks[q.idx];
+ $('marks').innerHTML=button('mark:1',icon('flag')+(m===1?'已标待复习':'待复习'),'btn '+(m===1?'starred':''),'aria-pressed="'+(m===1)+'"')+button('mark:2',icon('done')+(m===2?'已掌握':'我已掌握'),'btn '+(m===2?'complete':''),'aria-pressed="'+(m===2)+'"');
+}
+function makeTable(t,raw=false){
+ let format=(v,k,head=false)=>{
+  const kind=head?'th':'td',left=t.left?.includes(k),long=left&&t.cols.length===2;
+  return `<${kind} class="${left?'left ':''}${long&&!head?'pathdata ':''}${t.small&&(v==='缺'||v==='中')?(v==='中'?'hit':'fault'):''}" ${head?'scope="col"':''}>${raw?v:esc(v)}</${kind}>`
+ };
+ return `<div class="tablewrap" role="region" aria-label="${esc(t.cols[0])} 表"><table class="${t.small?'grid':''}"><thead><tr>${t.cols.map((v,i)=>format(v,i,true)).join('')}</tr></thead><tbody>${t.rows.map(row=>'<tr>'+row.map((v,i)=>format(v,i)).join('')+'</tr>').join('')}</tbody></table></div>`;
+}
+function blocks(a){
+ let n=0;
+ return a.map(t=>{
+   if(typeof t==='string')return '<p>'+esc(t)+'</p>';
+   if(t.kind==='hd')return `<h3 class="stepTitle"><span>${pad(++n)}</span>${esc(t.text)}</h3>`;
+   if(t.kind==='table')return makeTable(t);
+   if(t.kind==='band')return `<div class="band">${esc(t.text)}</div>`;
+   if(t.kind==='time')return `<div class="lab" style="margin-block:16px"><div class="lhead"><h3>${esc(t.title)}</h3><span class="small">${t.clock?'时刻':'单位 ms，灰格表示空闲'}</span></div>${timeline(t,-1,false)}</div>`;
+   if(t.kind==='route')return `<div class="route">${t.route.join(' → ')}<div class="distance">${t.hops.join(' + ')} = <b>${t.total}</b></div></div>`;
+   return ''
+ }).join('');
+}
+function renderLesson(id,mode='demo',move=true){
+ if(!Number.isInteger(id)||id<1||id>19)id=1;
+ q=all[id-1];st.last=id;save();openGroups=new Set([q.group]);showNav();
+ if($('modal').open)$('modal').close();
+ side(false);
+ $('crumb').innerHTML=button('menu',icon('menu',20)+'目录','plain navhead mobile')+`<span class="long">${pad(q.group+1)}　${esc(D.groups[q.group])}　/</span><b>${loc(q)}</b>`;
+ $('nextprev').innerHTML=button('prev',icon('prev'),'btn','aria-label="上一题" '+(id===1?'disabled':''))+`<span class="counter">${pad(id)}/19</span>`+button('next',icon('next'),'btn','aria-label="下一题" '+(id===19?'disabled':''));
+ $('lesson').innerHTML=`<div class="questionHead"><h1 tabindex="-1">${esc(q.title)}</h1>${button('share',icon('share')+'分享本题','btn','aria-haspopup="dialog"')}</div>
+ <div class="prompt blockText">${blocks(q.prompt)}</div>
+ <div class="tabs" id="tabs" role="group" aria-label="复习方式"></div>
+ <div id="panel" tabindex="-1"></div>
+ <div class="row between navfoot"><div class="row" id="marks"></div>${button('next',id===19?'回到目录':'下一题 '+icon('go'),'primary')}</div>
+ <details class="details"><summary>我的解题笔记</summary><textarea id="notes" placeholder="记录容易漏掉的条件，或先写下自己的推导。" aria-label="本题笔记" maxlength="16000">${esc(st.notes[id]||'')}</textarea></details>`;
+ $('notes').oninput=e=>{st.notes[q.idx]=e.target.value;save()};
+ showMarks();newlab();renderMode(mode,false);
+ document.title=loc(q)+' · '+q.title+' ｜ 操作系统复习';
+ try{history.replaceState(null,'','#q'+q.idx)}catch{}
+ if(move)window.scrollTo({top:0,behavior:'instant'});
+ const sel=$('topics').querySelector('.sel');
+ if(sel)sel.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function modeBtn(){
+ $('tabs').innerHTML=[['demo','run','逐步演示'],['answer','book','完整解答'],['try','edit','闭卷练习']].map(([k,g,t])=>button('tab:'+k,icon(g)+t,k===tab?'active':'','aria-pressed="'+(k===tab)+'"')).join('');
+}
+function renderMode(name,align=true){
+ tab=name;modeBtn();
+ const node=$('panel');
+ node.className='blockText';
+ const intro=`<p class="intro"><b>先想一步</b>${esc(q.hint)}</p>`;
+ const src=q.refs?'<div class="interref">'+q.refs.map(r=>`<a rel="noreferrer noopener" target="_blank" href="${esc(r.url)}">${esc(r.title)} ↗</a>`).join('')+'</div>':'';
+ if(name==='demo'){
+    node.innerHTML=intro+'<section id="lab" class="lab" aria-label="互动演算"></section><div id="testone"></div><div class="row between tools">'+button('tab:answer',icon('book')+'看完整推导')+button('tab:try','自己算一次 '+icon('go'),'plain')+'</div>';
+    refreshLab();mcq();
+ }else if(name==='answer'){
+    node.innerHTML=intro+blocks(q.steps)+`<p class="conclusion"><b>作答</b>${esc(q.answer)}</p><p class="warn"><b>易错点</b>${esc(q.pitfall)}</p>${src}<div class="row tools">${button('tab:try',icon('edit')+'合上解答做一遍','primary')}${button('tab:demo','回到演示','plain')}</div>`;
+ }else{
+    renderTry();
+ }
+ if(align&&$('tabs').getBoundingClientRect().top<2)window.scrollTo({top:window.scrollY+node.getBoundingClientRect().top-48});
+}
+function mcq(){
+ const [stem,ops,answer,explain]=q.quiz,a=activeQuiz[q.idx],got=a===answer;
+ $('testone').innerHTML=`<section class="choicebox"><h3>随堂一问</h3><p>${esc(stem)}</p><div class="row choices">${ops.map((s,i)=>button('quiz:'+i,'ABC'[i]+'. '+esc(s),i===a?(got?'good':'bad'):'','aria-pressed="'+(i===a)+'"')).join('')}</div>${a===undefined?'':`<div class="feedback ${got?'':'wrong'}" role="status">${got?'答对了。':'再想一步。'}${esc(explain)} ${button('resetquiz','再答一次','plain')}</div>`}</section>`;
+}
+function showModal(title,html,tools=''){
+ $('modaltitle').textContent=title;$('modalcontent').innerHTML=html;$('modaltools').innerHTML=tools;
+ $('modal').showModal();$('modal').scrollTop=0;document.body.style.overflow='hidden';
+}
+$('modal').addEventListener('close',()=>{document.body.style.overflow='';$('modalcontent').replaceChildren();$('modal').classList.remove('sharing')});
+$('dismiss').onclick=()=>$('modal').close();
+$('modal').addEventListener('click',e=>{if(e.target===$('modal')&&e.clientX<$('modal').getBoundingClientRect().left)$('modal').close()});
+function scopeModal(){
+ showModal('题型总览',`<p>9 类题型，19 道练习。点选题号，跟着演示走一遍，再切到「闭卷练习」试算。</p>
+ <div class="sourcelist">${D.groups.map((g,i)=>`<article><div><h3>${pad(i+1)}　${esc(g)}</h3><p>${esc(D.tips[i])}</p></div><div class="row">${all.filter(r=>r.group===i).map(r=>button('q:'+r.idx,'P'+r.pg+' 第'+r.num+'题')).join('')}</div></article>`).join('')}</div>
+`);
+}
+function reviewModal(){
+ const rr=all.filter(r=>st.marks[r.idx]===1);
+ showModal('待复习的题',rr.length?`<div class="sourcelist">${rr.map(r=>`<article><div><h3>${loc(r)}</h3><p>${esc(r.title)}</p></div>${button('retry:'+r.idx,'重新练习')}</article>`).join('')}</div>`:'<p>还没有标记的题。遇到容易出错的题，可以在本题下方点「待复习」，再从这里集中练习。</p>');
+}
+const studyURL="https://277wwj.github.io/os-review/";
+function shareModal(){
+ const pair=(id,title,url,style)=>'<div class="sharePair"><label for="'+id+'">'+esc(title)+'</label>'+
+  '<div class="shareLine"><input id="'+id+'" type="text" inputmode="none" spellcheck="false" readonly value="'+esc(url)+'">'+
+  button('copy:'+id,'复制',style,'aria-label="复制'+(id==='oneURL'?'本题':'整套课')+'链接"')+'</div></div>';
+ $('modal').classList.add('sharing');
+ showModal('分享学习链接',pair('oneURL','第 '+q.idx+' 题 · '+q.title,studyURL+'#q'+q.idx,'primary')+
+  pair('allURL','整套课 · 9 类题型，19 道练习',studyURL,'btn')+
+  '<div id="copyHint" role="status" aria-live="polite">任何人都可打开链接。你的笔记、作答和进度不会随链接分享。</div>');
+ for(const box of $('modalcontent').querySelectorAll('input'))box.addEventListener('click',()=>box.select());
+}
+async function copyStudyURL(id){
+ const box=$(id),hint=$('copyHint');
+ if(!box||!hint)return;
+ try{
+   await navigator.clipboard.writeText(box.value);
+   hint.textContent=(id==='oneURL'?'本题':'整套课')+'链接已复制，可以粘贴给同学了。';
+ }catch{
+   if(!box.isConnected)return;
+   box.focus();box.select();box.setSelectionRange(0,box.value.length);
+   hint.textContent='已选中链接。请长按复制，或用键盘复制。';
+ }
+}
+$('scope').onclick=scopeModal;$('again').onclick=reviewModal;
+
+
+const tm=t=>`${8+Math.floor(t/60)}:${pad(t%60)}`;
+const sum=a=>a.reduce((s,n)=>s+n,0);
+function newlab(){
+ lab={k:0,s:1,seq:[],msg:'',m:2,n:5,used:0,cond:0,hits:75,rate:10,addr:q.lab==='addr1'?'0AC5':'2F6A',seg:0,disp:'430',bound:399};
+}
+function params(){
+ return q.paging||q.mem||q.disk||q.bank||q.rrdata||q.steps.filter(k=>k.kind==='time');
+}
+function controls(s,n,allText='看全程'){
+ return `<div class="playcontrols">${button('move:-1',icon('prev',15)+'上一步','btn',s<=1?'disabled':'')}<input id="scrub" type="range" min="1" max="${n}" value="${s}" aria-label="演示进度"><span class="small">${s} / ${n}</span>${button('move:1','下一步'+icon('next',15),'primary',s>=n?'disabled':'')}</div>`;
+}
+function fast(n){
+ return button(lab.s===n?'goto:1':'goto:'+n,lab.s===n?icon('reset',14)+'从头看':'看全程','plain');
+}
+function stats(items){
+ return `<div class="statbar">${items.map(([name,v])=>`<div>${esc(name)}<strong>${esc(v)}</strong></div>`).join('')}</div>`;
+}
+function choices(d){
+ return d.length>1?`<select id="variant" aria-label="选择演示情形">${d.map((x,i)=>opt(i,x.label||x.title||(x.alg==='SCAN'&&q.idx===19?'SCAN（设定边界）':x.alg),i===lab.k)).join('')}</select>`:''
+}
+function caption(title,s){
+ return `<div class="caption" aria-live="polite"><strong>${esc(title)}</strong>${esc(s)}</div>`;
+}
+function timeline(t,s=-1,interactive=true){
+ const end=t.end,all=s<0,upto=all?end:t.stops[s],prev=all?0:t.stops[s-1],p=x=>x/end*100+'%';
+ const min=t.clock?560:(t.quant===2?490:t.end>115?t.end*2.6:Math.max(240,t.end*2.25));
+ const labels=t.clock?t.stops:Array.from({length:Math.floor(end/t.quant)+1},(_,j)=>j*t.quant);
+ let html=`<div class="plot"><div class="tracks" style="min-width:${min+(t.clock?36:42)}px">`;
+ for(const [k,row] of Object.entries(t.history)){
+    html+=`<div class="lane"><b class="name">${esc(k)}</b><div class="track">`;
+    for(const [a,b,z] of row){
+        if(a>=upto)continue;
+        let right=Math.min(b,upto),desc=(t.clock?tm(a):a)+' → '+(t.clock?tm(right):right)+' '+(z||'空闲');
+        html+=`<div title="${desc}" aria-label="${desc}" class="seg ${z?unitColor(z):'idle'}" style="left:${p(a)};width:${p(right-a)}">${z||'–'}</div>`;
+    }
+    if(upto<end)html+=`<div class="unknown" style="left:${p(upto)};width:${p(end-upto)}"></div>`;
+    if(!all)html+=`<div class="activeBand" style="left:${p(prev)};width:${p(upto-prev)}"></div>`;
+    html+='</div></div>';
+ }
+ html+=`<div class="axis"><b class="name"></b><div style="height:${t.clock?44:26}px">${labels.map((x,i)=>`<span class="tick ${upto===x?'now':''}" style="left:${p(x)};top:${t.clock&&i%2?17:0}px">${t.clock?tm(x):x}</span>`).join('')}</div></div></div></div>`;
+ return html;
+}
+function showTime(data,x){
+ const n=x.stops.length-1,s=lab.s,a=x.stops[s-1],b=x.stops[s],label=x.clock?tm(a)+'～'+tm(b):a+'～'+b+' ms';
+ const who=Object.entries(x.history).map(([name,row])=>[name,row.find(z=>z[0]<=a&&z[1]>a)[2]||'空闲']);
+ let line=who.map(([a,b])=>a+' '+b).join('　');
+ return `<div class="lhead"><div class="subrow">${choices(data)}<h3>${x.clock?'作业执行图':data.length===1?'时间关系图':''}</h3><span class="current">${label}</span></div>${fast(n)}</div>
+ ${timeline(x,s)}<div class="small">${esc(line)}　${x.clock?'':'横轴单位为 ms，短横线表示空闲。'}</div>
+ ${controls(s,n)}${caption('第 '+s+' 步',x.notes[s-1])}`;
+}
+function showRR(data,x){
+ const hist=x.hist,n=hist.length,s=lab.s,[a,b,z]=hist[s-1],order=hist.slice(0,s),remain=[2,4,6,8,10],end=Array(5).fill('—');
+ order.forEach(([a,b,k])=>{const idx=k.charCodeAt(0)-65;remain[idx]-=b-a;if(remain[idx]===0)end[idx]=b});
+ const t={end:30,history:{CPU:hist},stops:[0,...hist.map(v=>v[1])],quant:2};
+ const need=remain[z.charCodeAt(0)-65];
+ let why=need?`${z} 还剩 ${need} min，排到当前队尾。`:`${z} 在第 ${b} 分钟完成，不再参与后续调度。`;
+ if(s===n)why+=' 平均周转时间为 ('+end.join(' + ')+') / 5 = '+(sum(end)/5)+' min。';
+ return `<div class="lhead"><div class="subrow">${choices(data)}<span class="current">${a}～${b} min</span></div>${fast(n)}</div>${timeline(t,s)}
+ ${makeTable({cols:['作业','A','B','C','D','E'],rows:[['剩余 / min',...remain],['完成时刻',...end]]})}${controls(s,n)}${caption('本段执行 '+z,why)}`;
+}
+function resetSem(){
+ lab.used=0;lab.inside=[];lab.waiting=[];lab.free=Array.from({length:lab.n},(_,j)=>j+1);lab.notice='';
+}
+function operateSem(v){
+ if(!lab.free)resetSem();
+ if(v==='all'){while(lab.free.length)operateSem('1');lab.notice='所有进程都已执行一次 P。';return}
+ if(v==='1'&&lab.free.length){
+  const p=lab.free.shift();
+  if(lab.inside.length<lab.m){lab.inside.push(p);lab.notice='P'+p+' 进入段内。'}
+  else{lab.waiting.push(p);lab.notice='P'+p+' 进入等待队列。'}
+ }else if(v==='-1'&&lab.inside.length){
+  const p=lab.inside.shift();lab.free.push(p);lab.notice='P'+p+' 退出。';
+  if(lab.waiting.length){const z=lab.waiting.shift();lab.inside.push(z);lab.notice+='唤醒等待最久的 P'+z+' 入段。'}
+ }
+ lab.used=lab.inside.length+lab.waiting.length;
+}
+function showSem(){
+ if(!lab.free)resetSem();
+ const {n,m,used}=lab,s=m-used,inside=Math.min(used,m),wait=Math.max(0,used-m);
+ const seq=Array.from({length:n},(_,i)=>`<span class="framecell ${lab.inside.includes(i+1)?'mark':''}" style="${lab.waiting.includes(i+1)?'background:#ffebd3':''}"><b>P${i+1}</b>${lab.inside.includes(i+1)?'段内':lab.waiting.includes(i+1)?'等待':'段外'}</span>`).join('');
+ return `<div class="lhead"><h3>用具体数字模拟 P 与 V</h3>${button('resetlab',icon('reset',15)+'还原','plain')}</div>
+ <div class="row"><label>进程数 n <select id="seman">${Array.from({length:12},(_,i)=>opt(i+1,i+1,n===i+1)).join('')}</select></label><label>最多同时进入 m <select id="semam">${Array.from({length:n},(_,i)=>opt(i+1,i+1,m===i+1)).join('')}</select></label></div>
+ ${stats([['当前 S',s],['段内进程',inside],['等待进程',wait],['取值范围','['+(m-n)+', '+m+']']])}
+ <div class="tiles">${seq}</div>
+ <div class="row tools">${button('sem:1','P 申请一次','primary',used===n?'disabled':'')}${button('sem:-1','V 释放一次','btn',used===0?'disabled':'')}${button('sem:all','全部申请','plain')}</div>
+ ${caption('S = '+m+' − '+used+' = '+s,s<0?'已有 '+wait+' 个进程等待。若有人退出，立即唤醒一人。':s===0?'名额恰好用完，此时没有等待者。':'还剩 '+s+' 个名额可以直接进入。')}<div class="small">${lab.notice||'本例按申请顺序排队。先试着让所有人申请，再释放一次，观察谁被唤醒。'}</div>`;
+}
+function showTLB(){
+ let a=lab.hits,f=lab.cond?(100-a)*lab.rate/100:lab.rate,b=100-a-f;
+ const clean=z=>Number(z.toFixed(4));
+ let vals=[['命中',a],['未中但在内存',b],['缺页',f]];
+ return `<div class="lhead"><h3>把 100 次访问分成三组</h3>${button('resetlab','恢复题设','plain')}</div>
+ <div class="row"><select id="tlbmode" aria-label="缺页率的分母">${opt(0,'缺页率占全部访问（本题）',!lab.cond)}${opt(1,'对比：只占未命中的访问',!!lab.cond)}</select></div>
+ <div class="row tools"><label for="tlbhit">快表命中率 ${a}%</label><input id="tlbhit" type="range" min="0" max="${lab.cond?100:100-lab.rate}" value="${a}"><label for="tlbrate">缺页率 ${lab.rate}%</label><input id="tlbrate" type="range" min="0" max="${lab.cond?100:100-a}" value="${lab.rate}"></div>
+ <div class="flow">${vals.map(([l,v],i)=>`<div class="k${i}" style="flex:${v+1}"><span>${l}</span><b>${clean(v)}%</b></div>`).join('')}</div>
+ <p>一次命中用 1 μs，未中但在内存用 2 μs，缺页按 2 + 5000 = 5002 μs 计。</p>
+ ${caption('加权平均','('+a+' × 1 + '+clean(b)+' × 2 + '+clean(f)+' × 5002) ÷ 100 = '+clean((a+2*b+f*5002)/100)+' μs。')}`;
+}
+function bankWork(x,seq){
+ let w=[...x.v];for(const i of seq)w=w.map((n,j)=>n+x.a[i][j]);return w;
+}
+function explainBank(x){
+ const work=bankWork(x,lab.seq);
+ const left=x.n.map((_,i)=>i).filter(i=>!lab.seq.includes(i)),ok=left.filter(i=>x.n[i].every((n,j)=>n<=work[j]));
+ return {work,left,ok};
+}
+function chooseBank(i){
+ const x=q.bank[lab.k],{work,left,ok}=explainBank(x);
+ if(!left.includes(i))return;
+ if(!ok.includes(i)){
+  let j=x.n[i].findIndex((n,j)=>n>work[j]);
+  lab.msg=`P${i+1} 还不能完成。第 ${j+1} 类资源还需 ${x.n[i][j]} 个，Work 里只有 ${work[j]} 个。`;return;
+ }
+ lab.seq.push(i);lab.msg=`假设 P${i+1} 完成，归还 ${vec(x.a[i])}，于是 ${vec(work)} + ${vec(x.a[i])} = ${vec(bankWork(x,lab.seq))}。`;
+}
+function showBank(data,x){
+ let {work,left,ok}=explainBank(x),end=!left.length;
+ let msg=lab.msg||'逐项比较，自己选一行 Need ≤ Work 的进程。试错只会提示缺哪一类资源，可以继续选。';
+ if(end)msg+=' 所有进程都能完成，这是一条安全序列。';
+ if(!end&&!ok.length)msg='剩余各行都至少有一项不足，没有可继续的进程。此次试分配不安全，应撤销。';
+ const table=makeTable({cols:['进程','尚需 Need','归还 Allocation','操作'],rows:x.n.map((a,i)=>['P'+(i+1),vec(a),vec(x.a[i]),!left.includes(i)?'<span class="goodtext">已完成</span>':button('choose:'+i,'选 P'+(i+1),'btn bankbtn')])},true);
+ return `<div class="lhead"><div class="subrow">${choices(data)}<h3>Work = ${vec(work)}</h3></div>${button('clearcase','重新选','plain')}</div>
+ <p class="small">已选顺序　${lab.seq.length?lab.seq.map(i=>'P'+(i+1)).join(' → '):'尚未选择'}</p>${table}
+ <div class="row">${button('undo','撤回一步','btn',lab.seq.length?'':'disabled')}${button('bankauto','演示下一步','primary',ok.length?'':'disabled')}${button('bankall','演示到结束','plain',ok.length?'':'disabled')}</div>
+ ${caption(end?'安全':!ok.length?'无法继续':'检验',msg)}`;
+}
+function showMem(data,x){
+ const n=x.hist.length,s=lab.s,[size,h,b,r,free]=x.hist[s-1];
+ const desc={FF:'从 H1 起，找第一个够大的。',BF:'在足够大的空闲区中找最小的。',WF:'优先找最大的空闲区。',NF:'从上次结束的位置向后找，可以绕回。'}[x.name];
+ let html=`<div class="lhead">${choices(data)}${fast(n)}</div><p>${desc}</p><div class="seq">${x.req.map((t,i)=>button('goto:'+(i+1),t+' KB','point '+(i===s-1?'active':i<s?'hit':''))).join('')}</div>
+ <div class="tiles" style="margin-top:15px">${free.map((f,i)=>`<div class="blockbox ${h===i+1?'selected':''}" title="H${i+1}，原始 ${x.init[i]} KB，现剩 ${f} KB"><span style="height:${100*f/Math.max(...x.init)}%"></span><b>${f}</b></div>`).join('')}</div><div class="tiles" style="margin-top:6px">${free.map((f,i)=>`<div class="hlabel">H${i+1}</div>`).join('')}</div><div class="small" style="margin-top:6px">柱内数字为空闲区剩余容量，单位 KB。</div>${controls(s,n)}`;
+ return html+caption('申请 '+size+' KB',h?`选 H${h}，分配前有 ${b} KB，分配后还剩 ${b} − ${size} = ${r} KB。`:`无法分配。总空闲量有 ${sum(free)} KB，但最大的连续空闲区只有 ${Math.max(...free)} KB。`);
+}
+
+
+function addrResult(){
+ const text=lab.addr.trim().toUpperCase().replace(/^0X/,'').replace(/H$/,'');
+ const one=q.lab==='addr1',valid=/^[0-9A-F]{1,4}$/.test(text);
+ let val=parseInt(text,16),block=one?1024:4096,p=Math.floor(val/block),d=val%block;
+ const mapping=one?[4,7,8,10]:[10,12,14],num=mapping[p],hh=n=>n.toString(16).toUpperCase()+'H';
+ if(!valid||val>=(one?32768:65536))return caption('请检查地址',one?'请输入 0000H 至 7FFFH 的十六进制地址。':'请输入不超过 16 位的十六进制地址。');
+ let bits=val.toString(2).padStart(one?15:16,'0'),cut=one?5:4;
+ let s=`<div class="flow"><div class="k1"><span>页号 · ${cut} 位</span><b>${bits.slice(0,cut)}</b></div><div class="k0" style="flex:2.2"><span>偏移 · ${bits.length-cut} 位</span><b>${bits.slice(cut)}</b></div></div><p>${hh(val)} = ${p} × ${hh(block)} + ${hh(d)}，页号为 ${p}，偏移为 ${hh(d)}。</p>`;
+ if(one&&p>=10)return s+caption('越界','应用程序只有 10 页，有效页号为 0 至 9。');
+ if(num===undefined)return s+caption('未给映射',`题目没有给第 ${p} 页的页框号。${one?'该页在程序范围内，未驻留才会触发缺页。':'不能凭空指定物理块号。'}`);
+ return s+caption('第 '+p+' 页 → 页框 '+num,`${num} × ${hh(block)} + ${hh(d)} = ${hh(num*block+d)}。`);
+}
+function showAddr(){
+ return `<div class="lhead"><h3>拆分逻辑地址</h3>${button('resetlab','恢复题设','plain')}</div>
+ <div class="row"><label>十六进制地址　<input id="addr" autocomplete="off" spellcheck="false" style="width:120px" maxlength="8" value="${esc(lab.addr)}"></label>${(q.lab==='addr1'?['0AC5','1AC5']:['2F6A','1F6A']).map(z=>button('addr:'+z,z+'H')).join('')}</div><div id="addrresult">${addrResult()}</div>`;
+}
+function segResult(){
+ const [base,len]=q.segments[lab.seg],val=Number(lab.disp);
+ if(!/^\d+$/.test(lab.disp)||!Number.isSafeInteger(val))return caption('输入提示','段内位移为非负整数，请按十进制输入。');
+ return stats([['段首址',base],['段长',len],['合法位移','0 ～ '+(len-1)]])+
+ (val<len?caption('通过界限检查',`${val} < ${len}，物理地址 = ${base} + ${val} = ${base+val}，即 ${(base+val).toString(16).toUpperCase()}H。`):caption('越界',`${val} ≥ ${len}，停止换算。段内位移不能等于或超过段长。`));
+}
+function showSeg(){
+ return `<div class="lhead"><h3>选一对段号和位移</h3>${button('resetlab','恢复题设','plain')}</div><div class="row">${[[0,430],[3,400],[1,1],[2,500],[4,42]].map(([i,j])=>button('seg:'+i+','+j,'〈'+i+', '+j+'〉','btn '+(i===lab.seg&&Number(lab.disp)===j?'complete':''))).join('')}</div>
+ <div class="row tools"><label>段号　<select id="segid">${q.segments.map((_,i)=>opt(i,i,i===lab.seg)).join('')}</select></label><label>段内位移　<input id="dispid" type="number" min="0" step="1" value="${esc(lab.disp)}"></label></div><div id="segresult">${segResult()}</div>`;
+}
+function pWhy(t){
+ const s=lab.s-1,[p,f,m,v]=t.hist[s];
+ if(!m)return `页 ${p} 已在框 ${f.indexOf(p)+1}。${({FIFO:'命中不改变装入顺序。',LRU:'把该页的最近访问时间更新到本次。',OPT:'不需要淘汰任何页。'})[t.alg]}`;
+ if(v===null)return `页 ${p} 尚未装入，有空框，直接放进框 ${f.indexOf(p)+1}。填空框同样计一次缺页。`;
+ const prev=t.hist[s-1][1],ref=t.hist.map(a=>a[0]);
+ let details=prev.map((z,j)=>{
+  let a;
+  if(t.alg==='OPT'){a=ref.indexOf(z,s+1);return '页'+z+' '+(a===-1?'不再使用':'第'+(a+1)+'次再用')}
+  if(t.alg==='LRU'){a=ref.slice(0,s).lastIndexOf(z);return '页'+z+' 第'+(a+1)+'次用过'}
+  a=s-1;while(a>0&&t.hist[a-1][1][j]===z)a--;
+  return '页'+z+' 第'+(a+1)+'次装入';
+ }).join('，');
+ return details+'。'+({FIFO:'淘汰最早装入的',LRU:'淘汰最久未用的',OPT:'淘汰最晚再用或不再使用的'})[t.alg]+'页 '+v+'，换入 '+p+'。';
+}
+function showPaging(data,t){
+ const s=lab.s,n=t.hist.length,[p,slots,miss,v]=t.hist[s-1],sofar=t.hist.slice(0,s),faults=sum(sofar.map(a=>a[2]));
+ const gg={small:true,cols:['页号',...t.hist.map(r=>r[0])],rows:Array.from({length:t.size},(_,i)=>['框'+(i+1),...t.hist.map((a,j)=>j>=s?'':a[1][i]??'·')])};
+ gg.rows.push(['结果',...t.hist.map((a,j)=>j>=s?'':a[2]?'缺':'中')]);
+ const nset=Array.from(new Set(data.map(a=>a.size))),aset=Array.from(new Set(data.map(a=>a.alg)));
+ return `<div class="lhead"><div class="subrow"><select id="alg" aria-label="页面置换算法">${aset.map(z=>opt(z,z,t.alg===z)).join('')}</select>
+ ${nset.length>1?`<select id="frames" aria-label="页框数">${nset.map(z=>opt(z,z+' 个页框',z===t.size)).join('')}</select>`:'3 个页框'}</div>${fast(n)}</div>
+ <div class="small">点击页号可直接跳到该次访问。橙色表示缺页，绿色表示命中。</div>
+ <div class="seq">${t.hist.map(([pn,_,m],j)=>button('goto:'+(j+1),pn,'point '+(j<s?(m?'mv':'hit'):'')+(j===s-1?' active':''),'aria-label="第'+(j+1)+'次，访问页'+pn+'"')).join('')}</div>
+ <div class="row between"><div class="tiles">${slots.map((z,j)=>`<div class="framecell ${z===p?'mark':''}">框 ${j+1}<b>${z??'空'}</b></div>`).join('')}</div><div class="small">已缺 <b>${faults}</b> 次，当前缺页率 <b>${+(100*faults/s).toFixed(2)}%</b></div></div>
+ ${controls(s,n)}${caption('第 '+s+' 次 · '+(miss?'缺页':'命中'),pWhy(t))}
+ <details class="details" ${lab.grid?'open':''}><summary>展开本轮页框表</summary>${makeTable(gg)}</details>`;
+}
+function diskState(t){
+ if(t.alg!=='SCAN'||q.idx!==19)return t;
+ const route=t.route.map(v=>v===399?lab.bound:v).filter((v,j,ar)=>j===0||v!==ar[j-1]);
+ const hops=route.slice(1).map((z,i)=>Math.abs(z-route[i]));
+ return {route,hops,total:sum(hops),alg:t.alg};
+}
+function showDisk(data,original){
+ const t=diskState(original),a=t.route,n=t.hops.length,custom=t.alg==='SCAN'&&q.idx===19;
+ lab.s=Math.min(n,lab.s);
+ const s=lab.s,subtotal=sum(t.hops.slice(0,s)),max=Math.max(...a),min=Math.min(...a);
+ const points=a.map((v,i)=>[34+628*i/n,27+146*(max-v)/(max-min)]);
+ const poly=points.slice(0,s+1).map(a=>a.join(',')).join(' ');
+ let svg=`<svg viewBox="0 0 698 204" width="100%" role="img" aria-label="纵向为柱面号，横向为移动次序"><g stroke="#d9e3e4"><path d="M28 27H670M28 100H670M28 173H670"/></g>
+ <polyline fill="none" stroke="#00766c" stroke-linejoin="round" stroke-width="2.7" points="${poly}"/>
+ ${points.map(([x,y],i)=>i>s?'':`<circle cx="${x}" cy="${y}" r="${i===s?5:3.5}" fill="${i===s?'#9c430c':'#00766c'}"/><text x="${x}" y="${y+(y>100?19:-10)}" font-size="14" fill="#213d4b" font-weight="600" text-anchor="middle">${a[i]}</text>`).join('')}</svg>`;
+ const why={FCFS:'按请求队列的原顺序服务。',SSTF:'在所有剩余请求中，选择距离当前磁头最近的一个。',SCAN:'沿原方向到达物理边界再反向。',LOOK:'前方已无请求时才反向。'}[t.alg];
+ const desc=`从 ${a[s-1]} 到 ${a[s]}，本段移动 |${a[s-1]} − ${a[s]}| = ${t.hops[s-1]}。${why}`;
+ return `<div class="lhead"><div class="subrow">${choices(data)}<span class="current">累计 ${subtotal} 个柱面</span></div>${fast(n)}</div>
+ ${custom?`<div class="row"><label for="bnd">假设最高号 M = ${lab.bound}</label><input id="bnd" type="range" min="398" max="599" value="${lab.bound}"><span class="small">试算值，题目未给上限</span></div>`:''}
+ <div class="small">纵向是柱面号，横向是移动次序。起点为 ${a[0]}。</div><div class="plot"><div style="min-width:435px">${svg}</div></div>
+ <p class="mono">${a.slice(0,s+1).join(' → ')}</p>
+ ${controls(s,n)}${caption('本步 +'+t.hops[s-1],desc+(custom?' 扫完整个队列的总量为 2M − 104。':''))}`;
+}
+function refreshLab(){
+ const node=$('lab');if(!node)return;
+ const d=params(),x=d[lab.k],f=document.activeElement?.id;
+ const grid=node.querySelector('details');if(grid)lab.grid=grid.open;
+ const oldscroll=node.querySelector('.plot')?.scrollLeft||0;
+ const html=q.paging?showPaging(d,x):q.bank?showBank(d,x):q.disk?showDisk(d,x):q.mem?showMem(d,x):q.rrdata?showRR(d,x):q.lab==='sem'?showSem():q.lab?.startsWith('addr')?showAddr():q.segments?showSeg():q.idx===7?showTLB():showTime(d,x);
+ node.innerHTML=html;
+ if(f&&$(f)&&node.contains($(f)))$(f).focus({preventScroll:true});
+ const plot=node.querySelector('.plot');
+ if(plot&&plot.scrollWidth>plot.clientWidth){
+    const ratio=q.disk?lab.s/diskState(x).hops.length:q.rrdata?x.hist[lab.s-1][1]/30:x?.stops?x.stops[lab.s]/x.end:0;
+    let x0=plot.scrollWidth*ratio;
+    plot.scrollLeft=(x0<oldscroll+55||x0>oldscroll+plot.clientWidth-20)?Math.max(0,x0-plot.clientWidth*.65):oldscroll;
+ }
+ const tg=node.querySelector('details[open] .tablewrap');
+ if(tg&&q.paging)tg.scrollLeft=lab.s/x.hist.length*tg.scrollWidth-tg.clientWidth*.7;
+}
+
+
+const sheetState={};
+function segmentsForSheet(){return q.steps.filter(x=>x.kind==='time')}
+function paintSheet(focusKey=''){
+ const prev=[...document.querySelectorAll('#drawArea .tablewrap')].map(z=>z.scrollLeft);
+ const series=segmentsForSheet();
+ const names=q.idx===3?['A','B','C']:['P1','P2','P3'];
+ sheetState[q.idx]??={pen:names[0],cells:{},msg:'',fail:''};
+ const sheet=sheetState[q.idx];
+ const cls=name=>name==='idle'?'blank':!name?'clean':unitColor(name);
+ const pens=[...names,'idle',''].map(z=>button('pen:'+z,z==='idle'?'空闲':z||'擦除','pen '+cls(z)+(sheet.pen===z?' chosen':''),'aria-pressed="'+(sheet.pen===z)+'"')).join('');
+ $('drawArea').innerHTML=`<p class="small">先选程序或「空闲」，再点对应的格子。每格代表 10 ms，列头是这段的开始时刻。可左右滑动。</p><div class="row penbar">${pens}</div>`+
+ series.map((t,i)=>{
+   const cols=Array.from({length:t.end/10},(_,j)=>j*10);
+   const rows=Object.keys(t.history).map((d,k)=>{
+     const cells=cols.map(time=>{
+       const key=[i,k,time].join('-'),name=sheet.cells[key]||'';
+       const text=name==='idle'?'–':name||'　';
+       const label=d+' '+time+' 到 '+(time+10)+' 毫秒，'+(name==='idle'?'空闲':name||'未填');
+       return '<td>'+button('cell:'+key,text,'drawcell '+cls(name)+(sheet.fail===key?' badcell':''),'aria-label="'+label+'" title="'+label+'"')+'</td>';
+     }).join('');
+     return `<tr><td>${d}</td>${cells}</tr>`
+   }).join('');
+   return `<b>${esc(t.title)}</b><div class="tablewrap"><table class="drawgrid" style="min-width:${Math.max(480,49+40*cols.length)}px"><thead><tr><th>ms</th>${cols.map(z=>'<th>'+z+'</th>').join('')}</tr></thead><tbody>${rows}</tbody></table></div>`
+ }).join('')+`<div class="row" style="margin-bottom:8px">${button('drawcheck','检查时间图','primary')}${button('drawreset','重画','plain')}</div>${sheet.msg?'<div role="status" class="feedback '+(sheet.fail?'wrong':'')+'">'+esc(sheet.msg)+'</div>':''}`;
+ [...document.querySelectorAll('#drawArea .tablewrap')].forEach((z,j)=>z.scrollLeft=prev[j]||0);
+ if(focusKey)document.querySelector('[data-a="cell:'+focusKey+'"]')?.focus({preventScroll:true});
+}
+function checkSheet(){
+ const sheet=sheetState[q.idx],series=segmentsForSheet();let hits=0,total=0;sheet.fail='';sheet.msg='';
+ series.forEach((t,i)=>{
+    for(let time=0;time<t.end;time+=10){
+        Object.entries(t.history).forEach(([nm,row],k)=>{
+          const key=[i,k,time].join('-'),name=sheet.cells[key]||'',expected=row.find(([a,b])=>a<=time&&time<b)[2]||'idle';total++;
+          if(name===expected)hits++;
+          else if(!sheet.fail){
+              sheet.fail=key;
+              let step=t.stops.findIndex(x=>x>time)-1;
+              sheet.msg=(series.length>1?t.title+'，':'')+nm+' 在 '+time+'～'+(time+10)+' ms '+(name?'需要再核对。':'还没有填。')+t.notes[step];
+          }
+        });
+    }
+ });
+ sheet.msg='已填对 '+hits+' / '+total+' 格。'+(sheet.fail?sheet.msg:'整张时间图正确。接着按行数忙碌格数，算出利用率。');
+ paintSheet();
+ if(sheet.fail){const z=document.querySelector('.badcell');z?.scrollIntoView({block:'nearest',inline:'center'})}
+}
+function drills(){
+ const task=[];
+ const ask=(l,v,help='',s='填写结果')=>task.push({l,v,help,s});
+ const multi=(labels,vs,help)=>labels.forEach((l,i)=>ask(l,vs[i],help));
+ const percent=(l,v)=>ask(l+'（%）',v,'忙时除以从开始到全部结束的时间，再乘 100。','填写百分数，如 80');
+ const ms=l=>l+'（ms）';
+ switch(q.idx){
+ case 1:case 2:{
+  const third=q.idx===1;
+  multi(['P1','P2','P3'].map(x=>ms(x+' 用时')),third?[110,90,110]:[80,90,90],'找这个程序最后一次占用任一资源的右端点。');
+  ['CPU','I1','I2'].forEach((a,i)=>percent(a+' 利用率',third?[72.73,72.73,81.82][i]:77.78));break;
+ }
+ case 3:multi([ms('单道总历时'),ms('多道总历时')],[190,140],'单道串行相加，多道要把 CPU 和 I/O 两行画齐。');percent('单道 CPU 利用率',57.89);percent('多道 CPU 利用率',78.57);break;
+ case 4:multi(['RR（初队 ABCDE）','优先数','SJF','FCFS（CDBEA）','RR（初队 CDBEA）'].map(a=>a+' 平均周转时间（min）'),[18,22,14,19.2,20.4],'把各作业最后完成的时刻相加除以 5，统一以零为提交时刻。');break;
+ case 5:
+  [155,95,20,55,15,20].forEach((v,i)=>ask('J'+(i+1)+' 周转时间（min）',v,'完成时刻减去提交时刻。注意第 5、6 号作业在内存外等待。'));
+  ask('平均周转时间（min）',60,'六个周转时间相加除以 6。');break;
+ case 6:
+  ask('允许 1 人时的初值',1);ask('允许 1 人时的最小值',['1-n','-n+1','1−n','-(n-1)'],'所有进程依次申请，暂时都不退出。','用 n 表示');
+  ask('最多允许 m 人时的初值',['m']);ask('最多允许 m 人时的最小值',['m-n','-n+m','-(n-m)'],'初值减去 n 次申请。','用 m 和 n 表示');break;
+ case 7:multi(['100 次中直接命中快表的次数','未命中但在内存的次数','100 次中的缺页次数','有效存取时间（μs）'],[75,15,10,501.25],'按总访问次数定义缺页率，缺页额外传送一页，不另算其他开销。');break;
+ case 8:ask('P2 的初始 Need',['1,0,2','102'],'对照 P2 的 Claim 与 Allocation 逐项相减。','三个数用逗号分隔');ask('初始只能先完成哪个进程？',['P2','2'],'检查三个资源分量是不是都够。');ask('P2 获批后真实的 Available',['0,1,1','011'],'原可用量减去请求，安全检验不改变真实值。','三个数用逗号分隔');
+ ask('P1 的申请能立即分配吗？',['不能','否','不能分配','不可以','不可','不行'],'先检查 R1 的实际数量。','填能或不能');ask('P3 的申请能立即分配吗？',['不能','否','不能分配','不可','不可以','不行'],'P1 不曾得到资源，给 P3 试分后还能找到可完成进程吗？','填能或不能');break;
+ case 9:ask('初始必须先选哪个进程？',['P4','4'],'先找第二、四项为 0 的 Need 行。');ask('它完成后的 Work',['2,1,2,1','2121'],'加回原来的 Allocation。','四个数用逗号分隔');
+ for(const nm of ['P2','P5'])ask('从原状态只给 '+nm+'，能否批准？',['能','是','可以','能分配','可','能批准'],'从原状态分别试分，检查能否先让 P4 完成。','填能或不能');break;
+ case 10:
+ for(let k of q.mem){
+  let v=k.hist.map(z=>z[1]||'失败');
+  ask(k.label+' 的选区顺序',[v.join(','),v.join(''),v.map(a=>a==='失败'?a:'H'+a).join(',')],'每种算法和每组请求都从原始 8 块开始。','如 1,2,3,失败')
+ }break;
+ case 11:ask('第一次申请时，最优适配选多大的块（KB）？',50);ask('按最优适配，分完前两个作业后余下的两块（KB）',['30,20','20,30'],'在两块上分别减去已分配的大小。','两数用逗号分隔');ask('能满足全部请求的算法有几种？',2);break;
+ case 12:ask('页内偏移的位数',12);ask('页号（十进制）',2);ask('物理地址',['EF6AH','EF6A','0XEF6A'],'保留低 12 位，十进制物理块号要转成十六进制。','用十六进制填写');break;
+ case 13:ask('0AC5H 对应物理地址',['22C5H','22C5','0X22C5'],'第 2 页对应页框 8。');ask('1AC5H 的页号',6);ask('1AC5H 的偏移',['2C5H','2C5','0X2C5','02C5H','02C5'],'除以 400H 取余数。','用十六进制填写');ask('第二个地址能确定唯一物理地址吗？',['不能','否','不可以','不可','无法确定','不能确定','不确定'],'检查是否给出了第 6 页的映射。','填能或不能');break;
+ case 14:
+ ['0, 430','3, 400','1, 1','2, 500','4, 42'].forEach((a,i)=>{
+ let v=['289','6BF','8FD','越界','7CA'][i];ask('〈'+a+'〉 对应的物理地址',i===3?['越界','地址越界','超界','越界中断','段内越界']:[v+'H',v,'0X'+v,'0'+v+'H'],'先比较位移和段长，再把基址加位移转十六进制。','填十六进制或越界')});break;
+ case 15:
+ for(const z of q.paging)ask(z.label+' 的缺页次数',sum(z.hist.map(r=>r[2])),'空框装入也算。可在逐步演示中切换到这一组，按列定位分歧。');
+ break;
+ case 16:ask('12 次访问对应的页号',['0,0,1,1,0,3,1,2,2,4,4,3','001103122443'],'页号是字节地址除以 100 的商。','页号用逗号分隔');multi(['FIFO 缺页次数','LRU 缺页次数'],[5,6],'最后一次访问页 3 时，两种算法的命中情况不同。');break;
+ case 17:multi(['FCFS','SSTF','SCAN（到 199）','LOOK（到最远请求）'].map(x=>x+' 的移动量'),[565,162,169,125],'从 143 开始。先写路径，再把相邻柱面号的差取绝对值相加。');break;
+ case 18:multi(['SSTF 的移动量','电梯 LOOK 的移动量'],[310,270],'在 80 处比较到 125 和 30 的距离。LOOK 仍然保持先向小号。');break;
+ case 19:multi(['FCFS 的移动量','SSTF 的移动量'],[1596,700],'从 100 号开始累加每次的绝对距离。');ask('最大柱面号为 M，SCAN 的总量',['2M-104','2*M-104','M-100+M-4','2×M-104','M+M-104','M*2-104','M-4+M-100'],'先从 100 到 M，再从 M 到 4。','用 M 表示');ask('若按最远请求折返，移动量为多少？',692);break;
+ }
+ return task;
+}
+function normalized(x){
+ return String(x).normalize('NFKC').trim().toUpperCase().replace(/[\s()（）【】\[\]<>〈〉%]/g,'').replace(/[–−—]/g,'-').replace(/[、，；;→]/g,',').replace(/无法分配|分配失败|不够/g,'失败')
+}
+function correct(value,v){
+ const s=normalized(value);if(!s)return false;
+ if(Array.isArray(v)&&v.some(z=>String(z).includes('n'))){
+  const expr=t=>String(t).normalize('NFKC').replace(/\s/g,'').replace(/[–−—]/g,'-').toLowerCase();
+  return v.some(z=>expr(z)===expr(value));
+ }
+ if(Array.isArray(v))return v.some(z=>normalized(z)===s || (normalized(z).includes(',') && s.split(',').map(x=>x.replace(/^H(?=\d)/,'')).join(',')===normalized(z)));
+ if(/^\d+(?:\.\d+)?\/\d+(?:\.\d+)?$/.test(s)){let [x,y]=s.split('/').map(Number);return Math.abs(x/y-v)<.006||Math.abs(100*x/y-v)<.006}
+ return /^-?\d*\.?\d+$/.test(s)&&Math.abs(Number(s)-v)<.006;
+}
+function renderTry(){
+ const fields=drills(),r=st.responses[q.idx]||[];
+ $('panel').innerHTML=`<div class="row between"><h3>合上解答，自己做一遍</h3>${button('cleartry',icon('reset')+'重做本题','plain')}</div>
+ <p class="small" style="margin:8px 0 12px">先在纸上写出过程，再填下面的关键结果。数值不带单位，百分数保留两位小数。${q.idx===7?'本题按所有访问中的缺页率计算，假设调入一页耗时 5 ms，调入后直接访问数据。':''}</p>
+ ${q.idx<=3?'<details class="details paperTask"><summary>我来画时间图（可选）</summary><div id="drawArea"></div></details>':''}
+ <div id="fields">${fields.map((a,i)=>`<div class="field"><label for="f${i}">${esc(a.l)}</label><input type="text" id="f${i}" aria-describedby="fb${i}" data-index="${i}" spellcheck="false" autocomplete="off" maxlength="100" placeholder="${a.s}" value="${esc(r[i]||'')}"><div class="result" id="fb${i}"></div></div>`).join('')}</div>
+ <div class="row tools">${button('check','核对答案','primary')}${button('tab:demo','查看演示','btn')}${button('tab:answer','看完整推导','plain')}</div><div id="checkReport" style="margin-top:12px" aria-live="polite"></div><div id="testone"></div>`;
+ mcq();if(q.idx<=3)paintSheet();
+}
+function checkTry(){
+ let fs=drills(),num=0,miss=0;
+ fs.forEach(({v,help},i)=>{
+  const f=$('f'+i),value=f.value,blank=!value.trim(),ok=correct(value,v);
+  if(ok)num++;if(blank)miss++;
+  f.className=ok?'pass':blank?'':'fail';
+  const fb=$('fb'+i);fb.className='result '+(ok?'goodtext':'badtext');fb.textContent=ok?'✓ 正确':blank?'这项还没填。':(help||'回到题面检查单位、范围和数据。');
+  f.setAttribute('aria-invalid',String(!ok&&!blank));
+ });
+ const done=num===fs.length;
+ $('checkReport').innerHTML=`<div class="feedback ${done?'':'wrong'}">${done?'这道题的关键结果全对了。试着不看提示再讲一遍理由。':'答对 '+num+' / '+fs.length+' 项。'+(miss?miss+' 项未填。':'')+'可以按提示修改后再核对。'}</div>`;
+ if(!done){let ff=fs.findIndex((x,i)=>!correct($('f'+i).value,x.v));$('f'+ff)?.focus({preventScroll:true});$('f'+ff)?.scrollIntoView({block:'center'})}
+}
+function act(a){
+ const [cmd,val]=a.split(':'),n=Number(val);
+ switch(cmd){
+ case 'menu':side(true);return;
+ case 'group':if(openGroups.has(n))openGroups.delete(n);else openGroups.add(n);showNav();$('topics').querySelector(`[data-a="group:${n}"]`)?.scrollIntoView({block:'nearest'});return;
+ case 'q':case 'retry':renderLesson(n,cmd==='q'?'demo':'try');return;
+ case 'prev':case 'next':if(cmd==='next'&&q.idx===19){scopeModal();return}renderLesson(q.idx+(cmd==='prev'?-1:1),tab==='try'?'try':'demo');return;
+ case 'tab':renderMode(val);return;
+ case 'share':shareModal();return;
+ case 'copy':copyStudyURL(val);return;
+ case 'quiz':activeQuiz[q.idx]=n;mcq();return;
+ case 'resetquiz':delete activeQuiz[q.idx];mcq();return;
+ case 'check':checkTry();return;
+ case 'cleartry':st.responses[q.idx]=[];delete activeQuiz[q.idx];delete sheetState[q.idx];save();renderTry();return;
+ case 'pen':sheetState[q.idx].pen=val;paintSheet();return;
+ case 'cell':{const sheet=sheetState[q.idx];sheet.cells[val]=sheet.pen;sheet.fail='';sheet.msg='';paintSheet(val);return}
+ case 'drawreset':delete sheetState[q.idx];paintSheet();return;
+ case 'drawcheck':checkSheet();return;
+ case 'mark':st.marks[q.idx]=st.marks[q.idx]===n?0:n;save();showNav();showMarks();return;
+ case 'move':lab.s+=n;break;
+ case 'goto':lab.s=n;break;
+ case 'resetlab':newlab();break;
+ case 'sem':operateSem(val);break;
+ case 'undo':lab.seq.pop();lab.msg='';break;
+ case 'clearcase':lab.seq=[];lab.msg='';break;
+ case 'choose':chooseBank(n);break;
+ case 'bankauto':case 'bankall':{
+  const x=q.bank[lab.k];let a=explainBank(x);
+  while(a.ok.length){chooseBank(a.ok[0]);if(cmd==='bankauto')break;a=explainBank(x)}break
+ }
+ case 'seg':[lab.seg,lab.disp]=[Number(val.split(',')[0]),val.split(',')[1]];break;
+ case 'addr':lab.addr=val;break;
+ default:return
+ }
+ refreshLab();
+}
+document.addEventListener('click',e=>{let el=e.target.closest('[data-a]');if(el&&!el.disabled)act(el.dataset.a)});
+document.addEventListener('change',e=>{
+ let el=e.target,n=Number(el.value);
+ switch(el.id){
+ case 'variant':lab.k=n;lab.s=1;lab.seq=[];lab.msg='';break;
+ case 'alg':case 'frames':lab.k=q.paging.findIndex(d=>d.alg===$('alg').value&&d.size===Number($('frames')?.value||3));break;
+ case 'segid':lab.seg=n;break;
+ case 'seman':lab.n=n;lab.m=Math.min(lab.m,n);resetSem();break;
+ case 'semam':lab.m=n;resetSem();break;
+ case 'tlbmode':lab.cond=n;if(!n)lab.rate=Math.min(lab.rate,100-lab.hits);break;
+ case 'tlbhit':lab.hits=n;break;
+ case 'tlbrate':lab.rate=n;break;
+ case 'bnd':lab.bound=n;break;
+ case 'scrub':lab.s=n;break;
+ default:return
+ }
+ refreshLab();
+});
+document.addEventListener('input',e=>{
+ let el=e.target;
+ if(el.id==='addr'){lab.addr=el.value;$('addrresult').innerHTML=addrResult();return}
+ if(el.id==='dispid'){lab.disp=el.value;$('segresult').innerHTML=segResult();for(const b of $('lab').querySelectorAll('[data-a^="seg:"]'))b.classList.toggle('complete',b.dataset.a==='seg:'+lab.seg+','+el.value);return}
+ if(el.dataset.index!==undefined){
+    const i=Number(el.dataset.index);st.responses[q.idx]??=[];st.responses[q.idx][i]=el.value;el.className='';$('fb'+i).textContent='';$('checkReport').innerHTML='';save();
+ }
+ if(el.type==='range'){
+    const k={scrub:'s',bnd:'bound',tlbhit:'hits',tlbrate:'rate'}[el.id];
+    if(k){
+       lab[k]=Number(el.value);
+       const tmp=document.createElement('div'),d=params(),x=d[lab.k];
+       tmp.innerHTML=q.disk?showDisk(d,x):q.paging?showPaging(d,x):q.rrdata?showRR(d,x):q.idx===7?showTLB():q.mem?showMem(d,x):showTime(d,x);
+       const newRange=tmp.querySelector('#'+el.id);
+       const same=el.id==='scrub'?'.playcontrols':el.id.startsWith('tlb')?'.row.tools':'.row';
+       const parent=el.closest(same),np=newRange.closest(same);
+       if(parent&&np){
+           const old=[...$('lab').children],now=[...tmp.children];
+           old.forEach((b,i)=>{if(b!==parent&&now[i])b.replaceWith(now[i])});
+           parent.querySelectorAll('label,.small').forEach((b,i)=>{b.textContent=np.querySelectorAll('label,.small')[i]?.textContent||b.textContent});
+       }
+    }
+ }
+});
+window.addEventListener('keydown',e=>{
+ if($('modal').open)return;
+ if(e.key==='Escape'){side(false);return}
+ if(e.target.matches('input,textarea,select,button')||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ if(tab==='demo'&&$('scrub')&&['ArrowLeft','ArrowRight'].includes(e.key)){
+   const n=e.key==='ArrowLeft'?-1:1;if(lab.s+n>=1&&lab.s+n<=Number($('scrub').max)){e.preventDefault();act('move:'+n)}
+ }
+});
+function linkedQuestion(){
+ const match=/^#q([1-9]|1[0-9])$/.exec(location.hash);
+ return match?Number(match[1]):0;
+}
+window.addEventListener('hashchange',()=>{
+ const id=linkedQuestion();
+ if(id&&id!==q.idx)renderLesson(id,'demo');
+});
+renderLesson(linkedQuestion()||st.last||1,'demo',false);side(false);
+</script>
+</body></html>
+
